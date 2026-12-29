@@ -1,16 +1,17 @@
 # The pictures in this repository
 
 Every game in these pictures is made up: titles, studios, covers and in-game pictures were all drawn for them. No
-real game, character, logo or box design appears anywhere.
+real game, character or box design appears anywhere. The consoles are photographs of the real ones, by Evan Amos, in the
+public domain ([the list](../../NOTICE.md#the-console-photographs)).
 
 | File | What it is | How it was made |
 |---|---|---|
 | `wordmark-dark.png`, `wordmark-light.png` | The Timeline wordmark for GitHub's dark and light themes | `python3 tools/make_media.py wordmark` |
-| `hero.webp` | Moving along the timeline, opening a console and a game | A screen recording of the release build, as an animated WebP |
-| `shot-console.png` | A console's games | A screenshot of the release build |
-| `shot-game.png` | A game's page | A screenshot of the release build |
+| `hero.webp` | Moving along the consoles, opening one and turning a box over | A screen recording of the release build, as an animated WebP |
+| `shot-console.png` | A console's games as boxes | A screenshot of the release build |
+| `shot-game.png` | A box turned over | A screenshot of the release build |
 | `signals.png` | One frame through composite, S-video and RGB | RetroArch's image viewer with Timeline's own shader chains, then `make_media.py signals` |
-| `shot-wide.png` | The timeline on a 16:9 screen | A screenshot at 1920 x 1080 |
+| `shot-wide.png` | The home screen at 16:9 | A screenshot at 1920 x 1080 |
 | `setup.webp` | First-time setup | A screen recording of a fresh install |
 | `nostos.png` | Settings, About NOSTOS | A screenshot of the release build |
 | `social.png` | GitHub's link preview, 1280 x 640 | `make_media.py card` |

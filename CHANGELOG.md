@@ -1,5 +1,41 @@
 # Changelog
 
+## 2.0.0
+
+- **Game Boy Advance saves are protected.** Anyone playing Game Boy Advance games from Timeline should update. Lag
+  reduction loads a state while you play, and the mGBA core has a fault there: in games with 128 KB saves, a button
+  pressed while the game was saving could damage the save. Lag reduction is now off for those games whatever is chosen,
+  and they answer a button a sixtieth of a second later than before. There is nothing to do after updating. A game left
+  open in RetroArch takes the change once it has been closed. If a save was damaged earlier, the game's Saves page lists
+  the older copies Timeline kept.
+- **New menus.** The consoles stand in a row on the home screen, each one a photograph in a clean outline, with a light
+  for its place in time. Their games are boxes in the size and case that console's games came in. X turns a box over to
+  read the back, and A plays it from either side.
+- **Seven ways to sort**: year, title, genre, players, studio, last played and time played, on SELECT. The lights under
+  the list change with the order, and L1 and R1 step through its groups. An order is offered only when your library has
+  the details for it.
+- **Search finds more than games**: consoles, studios, genres and years too.
+- **Consoles without a photograph.** Timeline has pictures of 22 consoles. Any other stands as three of its own game
+  boxes, and a game without a cover gets a plain box with its name on it. You can add a picture of your own by putting a
+  PNG in `ROMs/_timeline/consoles`. [How to](docs/folders.md#pictures-of-consoles).
+- **The plain lists are still there**: Settings, Display, Menus, Classic list. A device that can't draw the new menus gets
+  them by itself.
+- **Nine more consoles in RetroArch**: the Vectrex, SG-1000, Atari 7800, Atari Lynx, Sega 32X, Virtual Boy, Neo Geo
+  Pocket, WonderSwan and Pokémon Mini. They were set up from each core's documentation and have not been played through
+  Timeline yet. Settings, Library, Other folders names any folder Timeline has no console for.
+- **Detail that suits the chip.** The 3D consoles used to start at the detail measured on a Retroid Pocket Nova on every
+  device. They now start at Full, Middle or Light from the name of the graphics chip. **If your device ran them well
+  before and they look softer now**, set Settings, Picture, 3D consoles: how much detail to Full.
+- **Android 11 or newer is needed.** Android 10 is no longer supported.
+- **Setup finds Dolphin and ARMSX2 on Android 11 and 12.** Looking up their newest versions used a call that only
+  Android 13 has, so on older ones that step failed.
+- **Square and long screens.** Timeline fills the screen on both, where Android used to shrink it and show a button for
+  resizing it.
+- **Stick lights can follow the menus** on Retroid handhelds, one color for each console. Off until you choose it in
+  Settings, Device.
+- **For anyone building from this**: [adding a console](CONTRIBUTING.md#adding-a-console) step by step, tests for the new
+  menus, and a check that nothing newer than Android 11 is called.
+
 ## 1.10.0
 
 - **Battery has a page of its own.** Settings, Battery holds Smart charging (moved from Settings, Device) and the

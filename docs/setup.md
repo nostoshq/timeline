@@ -4,7 +4,7 @@ Timeline's setup opens by itself the first time and stays at the top of **Settin
 that it is in **Settings, Emulators, First-time setup**. Each step says what it needs, and pressing A does it. You can
 leave at any point and come back.
 
-You'll need a handheld running Android 10 or newer with a 64-bit ARM processor, a Wi-Fi connection, your own games,
+You'll need a handheld running Android 11 or newer with a 64-bit ARM processor, a Wi-Fi connection, your own games,
 and about fifteen minutes.
 
 ## First: files and the home screen

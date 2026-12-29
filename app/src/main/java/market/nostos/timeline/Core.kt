@@ -27,25 +27,34 @@ object Catalog {
     val systems: List<SystemDef> = listOf(
         sys("atari2600", "Atari 2600", "Atari 2600", 1977, "a26 bin zip 7z", "ra:stella"),
         sys("arcade", "Arcade", "Arcade", 1978, "zip 7z", "ra:fbneo", "ra:mame2003_plus"),
+        sys("vectrex", "Vectrex", "Vectrex", 1982, "vec bin zip 7z", "ra:vecx"),
+        sys("sg-1000", "SG-1000", "SG-1000", 1983, "sg zip 7z", "ra:genesis_plus_gx"),
         sys("nes", "NES", "NES", 1985, "nes fds unf zip 7z", "ra:nestopia"),
         sys("mastersystem", "Master System", "Master\nSystem", 1986, "sms zip 7z", "ra:genesis_plus_gx"),
+        sys("atari7800", "Atari 7800", "Atari 7800", 1986, "a78 bin zip 7z", "ra:prosystem"),
         sys("tg16", "TurboGrafx-16", "Turbo\nGrafx-16", 1989, "pce sgx zip 7z", "ra:mednafen_pce"),
         sys("genesis", "Genesis", "Genesis", 1989, "md gen smd zip 7z", "ra:genesis_plus_gx"),
         sys("gb", "Game Boy", "Game Boy", 1989, "gb zip 7z", "ra:gambatte", "ra:mgba"),
+        sys("atarilynx", "Atari Lynx", "Atari Lynx", 1989, "lnx lyx zip 7z", "ra:handy"),
         sys("tg-cd", "TurboGrafx-CD", "Turbo\nGrafx-CD", 1989, "chd cue m3u", "ra:mednafen_pce"),
         sys("scummvm", "ScummVM", "ScummVM", 1990, "scummvm svm", "ra:scummvm", "scummvm"),
         sys("snes", "Super Nintendo", "Super\nNintendo", 1991, "sfc smc zip 7z", "ra:snes9x"),
         sys("gamegear", "Game Gear", "Game Gear", 1991, "gg zip 7z", "ra:genesis_plus_gx"),
         sys("segacd", "Sega CD", "Sega CD", 1992, "chd cue m3u", "ra:genesis_plus_gx"),
         sys("doom", "DOOM", "DOOM", 1993, "wad iwad pwad", "ra:prboom"),
+        sys("sega32x", "Sega 32X", "Sega 32X", 1994, "32x zip 7z", "ra:picodrive"),
+        sys("virtualboy", "Virtual Boy", "Virtual Boy", 1995, "vb vboy zip 7z", "ra:mednafen_vb"),
         sys("psx", "PlayStation", "PlayStation", 1995, "chd cue m3u pbp iso", "ra:swanstation", "ra:mednafen_psx_hw", "duckstation"),
         sys("saturn", "Saturn", "Saturn", 1995, "chd cue m3u", "ra:mednafen_saturn", "yabasanshiro2", "ra:yabasanshiro"),
         sys("n64", "Nintendo 64", "Nintendo 64", 1996, "z64 n64 v64 zip 7z", "ra:mupen64plus_next_gles3", "m64plusfz"),
         sys("quake", "Quake", "Quake", 1996, "pak", "ra:tyrquake"),
         sys("gbc", "Game Boy Color", "Game Boy\nColor", 1998, "gbc gb zip 7z", "ra:gambatte", "ra:mgba"),
+        sys("ngp", "Neo Geo Pocket", "Neo Geo\nPocket", 1998, "ngp ngc zip 7z", "ra:mednafen_ngp"),
+        sys("wonderswan", "WonderSwan", "WonderSwan", 1999, "ws wsc zip 7z", "ra:mednafen_wswan"),
         sys("dreamcast", "Dreamcast", "Dreamcast", 1999, "chd gdi cue cdi m3u", "ra:flycast", "flycast", "redream"),
         sys("ps2", "PlayStation 2", "PlayStation 2", 2000, "chd iso cso m3u", "armsx2"),
         sys("gba", "Game Boy Advance", "Game Boy\nAdvance", 2001, "gba zip 7z", "ra:mgba"),
+        sys("pokemini", "Pokémon Mini", "Pokémon\nMini", 2001, "min zip 7z", "ra:pokemini"),
         sys("gc", "GameCube", "GameCube", 2001, "rvz iso gcz ciso gcm wia m3u", "dolphin"),
         sys("xbox", "Xbox", "Xbox", 2001, "iso xiso", "hakux"),
         sys("nds", "Nintendo DS", "Nintendo DS", 2004, "nds zip 7z", "ra:melondsds", "melonds", "drastic"),
@@ -97,7 +106,8 @@ object Emulators {
         "prboom" to "PrBoom", "swanstation" to "SwanStation", "mednafen_psx_hw" to "Beetle PSX HW",
         "mednafen_saturn" to "Beetle Saturn", "yabasanshiro" to "YabaSanshiro",
         "mupen64plus_next_gles3" to "Mupen64Plus-Next", "tyrquake" to "TyrQuake", "flycast" to "Flycast",
-        "melondsds" to "melonDS DS",
+        "melondsds" to "melonDS DS", "vecx" to "vecx", "prosystem" to "ProSystem", "handy" to "Handy", "picodrive" to "PicoDrive",
+        "mednafen_vb" to "Beetle VB", "mednafen_ngp" to "Beetle NeoPop", "mednafen_wswan" to "Beetle WonderSwan", "pokemini" to "PokeMini",
     )
 
     private val standalone: Map<String, Emu> = listOf(
@@ -455,7 +465,9 @@ object Library {
         "psx" to listOf("ps1", "playstation"), "saturn" to listOf("segasaturn"), "n64" to listOf("nintendo64"),
         "gbc" to listOf("gameboycolor"), "dreamcast" to listOf("dc"), "ps2" to listOf("playstation2"),
         "gba" to listOf("gameboyadvance"), "gc" to listOf("gamecube", "ngc"), "nds" to listOf("ds", "nintendods"),
-        "n3ds" to listOf("3ds"), "psvita" to listOf("vita"),
+        "n3ds" to listOf("3ds"), "psvita" to listOf("vita"), "atari7800" to listOf("7800"), "atarilynx" to listOf("lynx"),
+        "sg-1000" to listOf("sg1000"), "sega32x" to listOf("32x", "sega32xna"), "virtualboy" to listOf("vb"),
+        "ngp" to listOf("ngpc", "neogeopocket", "neogeopocketcolor"), "wonderswan" to listOf("wonderswancolor", "wsc"), "pokemini" to listOf("pokemonmini"),
     )
 
     /** The folders holding a console's games: its own name, then any of its other names, as spelled on the card. */
@@ -463,6 +475,15 @@ object Library {
         val names = (listOf(def.id) + aliases[def.id].orEmpty()).map { it.lowercase() }
         val present = root.listFiles()?.filter { it.isDirectory }.orEmpty()
         return names.mapNotNull { n -> present.firstOrNull { it.name.lowercase() == n } }.distinct()
+    }
+
+    /** Folders with something in them that no system here goes by. They are left alone, and Settings, Library names them. */
+    fun others(root: File): List<String> {
+        val known = Catalog.systems.flatMap { listOf(it.id) + aliases[it.id].orEmpty() }.map { it.lowercase() }.toSet() + setOf("bios", "saves", "states", "media")
+        return root.listFiles().orEmpty()
+            .filter { it.isDirectory && it.name.first() !in "._" && it.name.lowercase() !in known }
+            .filter { d -> d.listFiles().orEmpty().any { !it.name.startsWith(".") && it.extension.lowercase() !in setOf("txt", "xml") } }
+            .map { it.name }.sortedBy { it.lowercase() }
     }
 
     fun scanSystem(root: File, def: SystemDef): List<Game> {
@@ -841,7 +862,7 @@ object DolphinPack {
         // Animal Crossing, Beyond Good & Evil and Eternal Darkness every time, and all three run with it off).
         // No MSAA: the picture is already drawn at three times the console's detail, and MSAA breaks several games (Mario Kart
         // Wii, Super Mario Galaxy 2's sky, Spider-Man 2's shadows) and costs speed.
-        "Video_Settings" to listOf("InternalResolution" to if (look.sharp) "3" else "1", "ShaderCompilationMode" to "2", "WaitForShadersBeforeStarting" to "True",
+        "Video_Settings" to listOf("InternalResolution" to if (!look.sharp) "1" else if (look.detail >= Chip.FULL) "3" else "2", "ShaderCompilationMode" to "2", "WaitForShadersBeforeStarting" to "True",
             "EnableGPUTextureDecoding" to "False", "MSAA" to "1", "SSAA" to "False"),
         // The tube (Crt3d.dolphin, put in Dolphin's Shaders folder below). On composite or S-video, the game's own
         // filtering as it copies each picture out (the three-line blend games used against 480 interlaced lines'
@@ -1629,17 +1650,75 @@ class HeatGuard(private val base: Int) {
     }
 }
 
+/**
+ * How much more than a console's own detail a graphics chip can draw and still keep every picture on time, from the name
+ * the chip gives itself. FULL is what a Retroid Pocket Nova (Adreno 740) was measured with. The others were placed by
+ * their makers' and reviewers' speeds beside that one, not measured, so a player can always choose (Settings, Picture).
+ */
+object Chip {
+    const val LIGHT = 0
+    const val MIDDLE = 1
+    const val FULL = 2
+    const val AUTO = "By this device"
+    val names = listOf("Light", "Middle", "Full")
+    val choices = listOf(AUTO) + names.reversed()
+
+    /** The level for a setting, and for a chip when the setting leaves it to the device. */
+    fun level(choice: String, renderer: String): Int = names.indexOf(choice).takeIf { it >= 0 } ?: of(renderer)
+
+    fun of(renderer: String): Int {
+        val r = renderer.lowercase()
+        fun number(after: String): Int = Regex("$after\\D{0,8}(\\d{2,4})").find(r)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+        return when {
+            "adreno" in r -> number("adreno").let { n ->
+                when {
+                    n >= 820 || n in 725..799 -> FULL
+                    n == 0 || n >= 710 || n in 630..699 -> MIDDLE
+                    else -> LIGHT
+                }
+            }
+            "immortalis" in r -> FULL
+            "mali" in r -> number("mali-g").let { n -> if (n >= 610 || n in 77..78) MIDDLE else LIGHT }
+            "xclipse" in r -> if (number("xclipse") >= 940) FULL else MIDDLE
+            "powervr" in r || "vivante" in r || "videocore" in r -> LIGHT
+            else -> MIDDLE                              // not known here, so newer than this list, or an emulator on a computer
+        }
+    }
+}
+
 /** A colour for each console, for lighting the sticks while one of its games is running. */
 object ConsoleColor {
+    /** The color of each system's own name and mark in its day. */
     private val colors: Map<String, Long> = mapOf(
-        "atari2600" to 0xFFE0701E, "arcade" to 0xFFFF3B30, "nes" to 0xFFE60012, "mastersystem" to 0xFFD40000,
-        "tg16" to 0xFFFF6A00, "tg-cd" to 0xFFFF6A00, "genesis" to 0xFF1E5AFF, "segacd" to 0xFF1E5AFF,
-        "gb" to 0xFF8BAC0F, "gbc" to 0xFF00B2A9, "gamegear" to 0xFF00A0E9, "snes" to 0xFF8A63D2,
-        "psx" to 0xFFB8C0D0, "saturn" to 0xFF4B6CB7, "n64" to 0xFF00A650, "dreamcast" to 0xFFFF6A13,
-        "ps2" to 0xFF2E6DB4, "gba" to 0xFF5A4FCF, "gc" to 0xFF6A5ACD, "xbox" to 0xFF107C10,
-        "nds" to 0xFFC8D0E0, "psp" to 0xFFB8C0D0, "wii" to 0xFF8EE3F5,
+        "atari2600" to 0xFFF03C1E, "arcade" to 0xFFFFB000, "nes" to 0xFFE60012, "mastersystem" to 0xFF1C61AC,
+        "tg16" to 0xFFFF6A13, "tg-cd" to 0xFFFF6A13, "genesis" to 0xFFD8121F, "segacd" to 0xFF1E88D8,
+        "gb" to 0xFF9BBC0F, "gbc" to 0xFF9B5DE5, "gamegear" to 0xFF0072CE, "snes" to 0xFF5B3FA8,
+        "psx" to 0xFFDE0029, "saturn" to 0xFF1F5FC4, "n64" to 0xFF009A3E, "dreamcast" to 0xFFF47920,
+        "ps2" to 0xFF1450E6, "gba" to 0xFF3A36C8, "gc" to 0xFF5B3FD0, "xbox" to 0xFF7FD12E,
+        "nds" to 0xFFDCE6F0, "psp" to 0xFFB8C0D0, "wii" to 0xFF34BEED, "scummvm" to 0xFF3E9B35, "doom" to 0xFFB3201B,
+        "quake" to 0xFF8A5A33, "n3ds" to 0xFFD8121F, "psvita" to 0xFF1450E6, "wiiu" to 0xFF1E9BD7,
+        "vectrex" to 0xFFB8C0D0, "sg-1000" to 0xFF1C61AC, "atari7800" to 0xFFF03C1E, "atarilynx" to 0xFFFFB000, "sega32x" to 0xFFD8121F,
+        "virtualboy" to 0xFFD8121F, "ngp" to 0xFF1E88D8, "wonderswan" to 0xFF34BEED, "pokemini" to 0xFFFFB000,
     )
     fun of(system: String): Int? = colors[system]?.toInt()
+
+    /**
+     * The same colors as stick lights must be told them. A light's channels are plain amounts of light, not a screen's
+     * numbers, and its blue is strong: sent as on a screen, the trace of blue in a red turns it pink. Worked out from how
+     * red, green and blue dies of this kind mix: reds and greens hold no blue, and purples lean well to it.
+     */
+    private val lights: Map<String, Long> = mapOf(
+        "nes" to 0xFFFF0E00, "genesis" to 0xFFFF0E00, "psx" to 0xFFFF0E00, "n3ds" to 0xFFFF0E00, "doom" to 0xFFFF0E00, "atari2600" to 0xFFFF2200,
+        "tg16" to 0xFFFF4600, "tg-cd" to 0xFFFF4600, "quake" to 0xFFFF5000, "dreamcast" to 0xFFFF6400, "arcade" to 0xFFFF9600,
+        "n64" to 0xFF48FF00, "scummvm" to 0xFF48FF00, "xbox" to 0xFF73FF00, "gb" to 0xFF96FF00,
+        "gba" to 0xFF2606FF, "gc" to 0xFF3C0AFF, "snes" to 0xFF500EFF, "gbc" to 0xFF6414FF,
+        "saturn" to 0xFF0A46FF, "ps2" to 0xFF0624FF, "psvita" to 0xFF0624FF, "gamegear" to 0xFF0C6EFF, "segacd" to 0xFF1496FF,
+        "mastersystem" to 0xFF1E8CFF, "wii" to 0xFF1ED7FF, "wiiu" to 0xFF1ED7FF, "nds" to 0xFFD7FA87, "psp" to 0xFFD7FA87,
+        "vectrex" to 0xFFD7FA87, "sg-1000" to 0xFF1E8CFF, "atari7800" to 0xFFFF2200, "atarilynx" to 0xFFFF9600, "sega32x" to 0xFFFF0E00,
+        "virtualboy" to 0xFFFF0E00, "ngp" to 0xFF1496FF, "wonderswan" to 0xFF1ED7FF, "pokemini" to 0xFFFF9600,
+    )
+    const val GOLD_LIGHT = 0xFFFFBE00.toInt()
+    fun light(system: String): Int? = lights[system]?.toInt()
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -2002,6 +2081,7 @@ data class Look(
     val transparency: Boolean = true,                  // Game Boy and Game Boy Color: Pixel Transparency over the grid
     val integer: Boolean = true,
     val sharp: Boolean = true,                         // the sharper look: 3D consoles drawn past their own detail (off: the true picture)
+    val detail: Int = Chip.FULL,                       // how far past it: what this device's graphics chip can carry (Chip)
     val crt3d: Boolean = true,                         // the 3D consoles through the same CRT as the television consoles
     val crt3dSlang: Boolean = true,                    // the collection's GDV could be made into the 3D one (see Crt3d.slang)
     val compatible: Boolean = false,                   // PlayStation and Dreamcast drawn without Vulkan, for a device where their Vulkan path fails
@@ -2079,7 +2159,8 @@ object Hotkeys {
         "Screenshot" to "input_screenshot_btn",
     )
     val actions: List<String> = listOf("Nothing") + keys.keys
-    private val cartridge = setOf("atari2600", "arcade", "nes", "mastersystem", "tg16", "genesis", "gb", "snes", "gamegear", "gbc", "gba")
+    private val cartridge = setOf("atari2600", "arcade", "nes", "mastersystem", "tg16", "genesis", "gb", "snes", "gamegear", "gbc", "gba",
+        "vectrex", "sg-1000", "atari7800", "atarilynx", "ngp", "wonderswan", "pokemini")
 
     /** Cartridge-era systems can rewind cheaply, so M1 rewinds there; elsewhere it opens the menu. M2 speeds things up. */
     fun usual(system: String): Pair<String, String> =
@@ -2175,7 +2256,7 @@ object RetroPack {
     }
     /** Which console group each television core draws for: one signal per core. */
     val signalGroup = mapOf("Nestopia" to "nes", "Snes9x" to "snes", "Genesis Plus GX" to "genesis", "Beetle PCE" to "tg16",
-        "Stella" to "atari2600", "FinalBurn Neo" to "arcade", "MAME 2003-Plus" to "arcade")
+        "Stella" to "atari2600", "ProSystem" to "atari2600", "PicoDrive" to "genesis", "FinalBurn Neo" to "arcade", "MAME 2003-Plus" to "arcade")
 
     /**
      * How each console's colour signal was timed, for guest's filter (2026-11-02, from the consoles' clocks). The NES and
@@ -2227,9 +2308,16 @@ object RetroPack {
     /** The five arrangements in the order R2 steps through them, starting from [first] (one of [dsChoices]) and then the usual order. */
     fun dsOrder(first: String, usual: List<String> = DS_LAYOUTS): List<String> =
         dsLayoutOf[first]?.let { f -> listOf(f) + DS_LAYOUTS.filter { it != f } } ?: usual
-    /** Cores whose save states are not repeatable (their info file says "basic", not "deterministic"): RetroArch cannot
-     *  re-run a frame from them, so neither kind of lag reduction is asked of them. */
-    val noLag = setOf("MAME 2003-Plus")
+    /**
+     * Cores that get neither kind of lag reduction, whichever is chosen.
+     * MAME 2003-Plus: its save states are not repeatable (its info file says "basic", not "deterministic"), so RetroArch
+     * cannot re-run a frame from them.
+     * mGBA: both kinds load a state during play, and loading one points a 128 KB flash save back at its lower half
+     * (retro_unserialize loads without SAVESTATE_SAVEDATA; seen in 7a12d6d). A button pressed while the game was saving
+     * then wrote the end of the save over its beginning: 36 of 36 saves broken in a test. RetroArch and its cores are the
+     * player's own, so a mended core cannot be counted on.
+     */
+    val noLag = setOf("MAME 2003-Plus", "mGBA")
 
     /**
      * RetroArch's own sound buffer, for every console it runs: 48 ms instead of its usual 128, so sound comes about 80 ms
@@ -2384,9 +2472,10 @@ object RetroPack {
 
     /** Folder names are the cores' own names, which is what RetroArch looks for. */
     val tv = mapOf(
-        "Nestopia" to listOf("nes"), "Snes9x" to listOf("snes"), "Genesis Plus GX" to listOf("genesis", "mastersystem", "segacd"),
+        "Nestopia" to listOf("nes"), "Snes9x" to listOf("snes"), "Genesis Plus GX" to listOf("genesis", "mastersystem", "segacd", "sg-1000"),
         "Beetle PCE" to listOf("tg16", "tg-cd"), "Stella" to listOf("atari2600"),
         "FinalBurn Neo" to listOf("arcade"), "MAME 2003-Plus" to listOf("arcade"),
+        "ProSystem" to listOf("atari7800"), "PicoDrive" to listOf("sega32x"),
     )
     val handhelds = mapOf("Gambatte" to listOf("gb", "gbc"), "mGBA" to listOf("gba"))
     val threeD = mapOf(
@@ -2396,6 +2485,10 @@ object RetroPack {
 
     /** Game Boy Advance games whose cartridge had a sunlight sensor, by file name without its ending. */
     val solar = listOf("Boktai - The Sun Is in Your Hand (USA)", "Boktai 2 - Solar Boy Django (USA)")
+
+    /** Cores whose picture is left as RetroArch draws it: only what the extra buttons do is set. */
+    val plain = mapOf("vecx" to listOf("vectrex"), "Handy" to listOf("atarilynx"), "Beetle VB" to listOf("virtualboy"),
+        "Beetle NeoPop" to listOf("ngp"), "Beetle WonderSwan" to listOf("wonderswan"), "PokeMini" to listOf("pokemini"))
 
     /** Two screens shown on one. */
     val dual = mapOf("melonDS DS" to listOf("nds"))
@@ -2829,7 +2922,7 @@ object RetroPack {
     private fun swanBase(look: Look, sharp: Boolean, four: Boolean) = mapOf(
         "swanstation_ControllerPorts_MultitapMode" to if (four) "Port1Only" else "Disabled",
         "swanstation_GPU_Renderer" to if (look.compatible) "Software" else "Auto",
-        "swanstation_GPU_ResolutionScale" to if (sharp) "4" else "1",
+        "swanstation_GPU_ResolutionScale" to if (!sharp) "1" else if (look.detail >= Chip.FULL) "4" else "2",
         "swanstation_GPU_TrueColor" to sharp.toString(),
         "swanstation_GPU_ScaledDithering" to "false",
         "swanstation_GPU_PGXPEnable" to sharp.toString(),
@@ -2845,7 +2938,7 @@ object RetroPack {
     private fun beetlePsx(look: Look, sharp: Boolean, four: Boolean = false) = mapOf(
         "beetle_psx_hw_enable_multitap_port1" to if (four) "enabled" else "disabled",
         "beetle_psx_hw_renderer" to if (look.compatible) "software" else "hardware",
-        "beetle_psx_hw_internal_resolution" to if (sharp && !look.compatible) "4x" else "1x(native)",
+        "beetle_psx_hw_internal_resolution" to if (!sharp || look.compatible) "1x(native)" else if (look.detail >= Chip.FULL) "4x" else "2x",
         "beetle_psx_hw_depth" to if (sharp) "32bpp" else "16bpp(native)",
         "beetle_psx_hw_dither_mode" to if (sharp) "disabled" else "1x(native)",
         "beetle_psx_hw_pgxp_mode" to if (sharp) "memory only" else "disabled",
@@ -2881,8 +2974,8 @@ object RetroPack {
      * nothing the console lacked is added. Blending is the accurate kind, as GLideN64 itself has it: the core's faster
      * one for phones loses Blast Corps' banners and logo (GLideN64 #2948), and on the Nova's chip it cost 1 or 2% of its time.
      */
-    private fun mupen(detail: Boolean, parallel: Boolean = false) = mapOf(
-        "mupen64plus-43screensize" to if (detail) "2560x1920" else "320x240",
+    private fun mupen(look: Look, detail: Boolean) = n64Parallel(look).let { parallel -> mapOf(
+        "mupen64plus-43screensize" to if (!detail) "320x240" else when (n64Halvings(look)) { 3 -> "2560x1920"; 2 -> "1280x960"; else -> "640x480" },
         "mupen64plus-EnableLegacyBlending" to "False",
         "mupen64plus-BilinearMode" to "3point",
         "mupen64plus-MultiSampling" to "0",
@@ -2895,7 +2988,10 @@ object RetroPack {
         // and its black frame stayed up for 25 to 40 ms at a time: an uneven dark flicker (Banjo-Tooie on a Retroid Pocket
         // Nova: 205 late pictures in 10 s without, none with).
         "mupen64plus-FrameDuping" to "True",
-    )
+    ) }
+
+    /** How many times the Nintendo 64's picture is halved on its way back to its own lines: drawn at eight times, four or two. */
+    private fun n64Halvings(look: Look): Int = (look.detail + 1).coerceIn(1, 3)
 
     /**
      * Nintendo 64: the core puts the N64's A on the bottom face button and its B on the left one. This puts them on the
@@ -2992,7 +3088,7 @@ object RetroPack {
      * five refreshes at random, 40 to 45% of them late (measured on a Retroid Pocket Nova; with it, none). Sonic
      * Adventure 2 and Crazy Taxi, at 60, were as on time with it as without.
      */
-    private fun dcSize(look: Look, sharp: Boolean) = when { !sharp -> "640x480"; look.compatible -> "1280x960"; else -> "2560x1920" }
+    private fun dcSize(look: Look, sharp: Boolean) = when { !sharp -> "640x480"; look.compatible || look.detail < Chip.FULL -> "1280x960"; else -> "2560x1920" }
     private fun flycast(look: Look, sharp: Boolean) = mapOf("reicast_internal_resolution" to dcSize(look, sharp), "reicast_per_content_vmus" to "VMU A1",
         "reicast_anisotropic_filtering" to if (sharp) "16" else "off",
         "reicast_cable_type" to if (look.signalOf("dreamcast") == "VGA") "VGA" else "TV (Composite)",
@@ -3102,7 +3198,7 @@ object RetroPack {
 
     /** A game's own N64 settings: its fixes, four times for [n64FourTimes] unless it is run lighter, and [n64Aim]. */
     private fun n64Own(stem: String, light: Boolean, look: Look): Map<String, String> = n64Fixes[stem].orEmpty() + TransferPak.option(stem, look) +
-        (if (!light && stem in n64FourTimes) mapOf("mupen64plus-43screensize" to "1280x960") else emptyMap()) +
+        (if (!light && stem in n64FourTimes && look.detail >= Chip.FULL) mapOf("mupen64plus-43screensize" to "1280x960") else emptyMap()) +
         (if (stem !in dualStick) emptyMap() else if (look.n64Modern) n64Aim else n64AimOff)
 
     /** The core's own stick, given back in so many words: RetroArch writes every option into a game's file on leaving it. */
@@ -3283,7 +3379,9 @@ object RetroPack {
         val lcd = lcds[look.handheld]?.let { "#reference \"${p.slang}/$it\"\n" }
         val trueLcd = look.handheld == TRUE_LCD
         for (core in handhelds.keys) {
-            out["$core/$core.cfg"] = cfg(old + quickSound + mapOf("video_smooth" to "false", "video_scale_integer" to "true"))
+            // Written out as off, not left out: these files are merged into, and an earlier version had it on for mGBA.
+            val lagHere = if (core in noLag) old + lagOff else old
+            out["$core/$core.cfg"] = cfg(lagHere + quickSound + mapOf("video_smooth" to "false", "video_scale_integer" to "true"))
             val sheet = when {
                 trueLcd -> if (core == "mGBA") gbaScreen(p) else gbcScreen(p)
                 core == "Gambatte" && look.transparency -> transparent[look.handheld]?.let { "#reference \"${p.slang}/$it\"\n" }
@@ -3320,7 +3418,7 @@ object RetroPack {
         }
         // Per system, in a file named after its folder: what the two extra buttons do there.
         val folder = LinkedHashMap<String, Map<String, String>>()
-        for ((core, systems) in tv + handhelds + threeD + dual) for (system in systems) {
+        for ((core, systems) in tv + handhelds + threeD + dual + plain) for (system in systems) {
             val keys = Hotkeys.binds(look.m1, look.m2, look.extras[system] ?: Hotkeys.usual(system))
             if (keys.isNotEmpty()) folder["$core/$system.cfg"] = keys
         }
@@ -3376,9 +3474,9 @@ object RetroPack {
         // once as well in the sharper look. Nintendo 64, and Dreamcast drawn the compatible way, run under OpenGL and take
         // the GLSL one (RetroArch picks the preset its driver can use).
         if (look.crt3d) {
-            val psx = if (look.sharp && !look.compatible) 2 else 0
-            val n64 = 3
-            val n64Columns = if (look.sharp) 1 else 3
+            val psx = if (!look.sharp || look.compatible) 0 else if (look.detail >= Chip.FULL) 2 else 1
+            val n64 = n64Halvings(look)
+            val n64Columns = if (look.sharp) (n64 - 2).coerceAtLeast(0) else n64
             val dc = when (dcSize(look, look.sharp)) { "2560x1920" -> 2; "1280x960" -> 1; else -> 0 }
             val dcColumns = if (dc == 2) 1 else 0
             if (look.crt3dSlang) {
@@ -3412,7 +3510,7 @@ object RetroPack {
                 }
             }
             // A Nintendo 64 game drawn at four times: two halvings back to its lines.
-            for (stem in n64FourTimes) if (look.lighter["n64/$stem"] != true) {
+            if (look.detail >= Chip.FULL) for (stem in n64FourTimes) if (look.lighter["n64/$stem"] != true) {
                 if (look.crt3dSlang) out["Mupen64Plus-Next/$stem.slangp"] = crt3dPreset(look, p, 2, glsl = false, beam = n64Parallel(look), group = "n64")
                 out["Mupen64Plus-Next/$stem.glslp"] = crt3dPreset(look, p, 2, glsl = true, group = "n64")
             }
@@ -3434,7 +3532,7 @@ object RetroPack {
         // OpenGL renderer wants desktop OpenGL, which Android does not have.)
         out["SwanStation/SwanStation.opt"] = cfg(swanstation(look, look.sharp))
         out["Beetle PSX HW/Beetle PSX HW.opt"] = cfg(beetlePsx(look, look.sharp))
-        out["Mupen64Plus-Next/Mupen64Plus-Next.opt"] = cfg(mupen(true, n64Parallel(look)))
+        out["Mupen64Plus-Next/Mupen64Plus-Next.opt"] = cfg(mupen(look, true))
         out["remaps/Mupen64Plus-Next/Mupen64Plus-Next.rmp"] = n64Buttons()
         out["remaps/Mupen64Plus-Next/$KI_GOLD.rmp"] = n64Remap()
         // The shooters on two sticks, with modern controls on. Off, or GoldenEye and Perfect Dark with a second player's
@@ -3466,7 +3564,7 @@ object RetroPack {
             val sharp = look.sharp && !light
             when (system) {
                 "psx" -> { out["SwanStation/$stem.opt"] = cfg(swanstation(look, sharp, stem)); out["Beetle PSX HW/$stem.opt"] = cfg(beetleFor(look, sharp, stem)) }
-                "n64" -> out["Mupen64Plus-Next/$stem.opt"] = cfg(mupen(!light, n64Parallel(look)) + n64Own(stem, light, look))
+                "n64" -> out["Mupen64Plus-Next/$stem.opt"] = cfg(mupen(look, !light) + n64Own(stem, light, look))
                 "dreamcast" -> out["Flycast/$stem.opt"] = cfg(flycast(look, sharp) + dcFixes[stem].orEmpty())
             }
         }
@@ -3476,7 +3574,7 @@ object RetroPack {
             out["SwanStation/$stem.opt"] = cfg(swanstation(look, look.sharp, stem))
             out["Beetle PSX HW/$stem.opt"] = cfg(beetleFor(look, look.sharp, stem))
         }
-        for (stem in n64Fixes.keys + n64FourTimes + dualStick + TransferPak.stadiums.keys) if ("n64/$stem" !in look.lighter) out["Mupen64Plus-Next/$stem.opt"] = cfg(mupen(true, n64Parallel(look)) + n64Own(stem, false, look))
+        for (stem in n64Fixes.keys + n64FourTimes + dualStick + TransferPak.stadiums.keys) if ("n64/$stem" !in look.lighter) out["Mupen64Plus-Next/$stem.opt"] = cfg(mupen(look, true) + n64Own(stem, false, look))
         for ((stem, fix) in dcFixes) if ("dreamcast/$stem" !in look.lighter) out["Flycast/$stem.opt"] = cfg(flycast(look, look.sharp) + fix)
         // Rayman 2 does not start with achievements on (flycast #2566): that one game goes without them.
         out["Flycast/Rayman 2 - The Great Escape (USA) (En,Fr,De,Es,It).cfg"] = cfg(mapOf("cheevos_enable" to "false"))

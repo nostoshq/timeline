@@ -12,6 +12,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.BatteryManager
+import android.os.Build
 import android.os.Environment
 import android.os.SystemClock
 import android.provider.DocumentsContract
@@ -194,6 +195,11 @@ class MetaStore(val dir: File, alsoAt: () -> File? = { null }) {
             .firstNotNullOfOrNull { media(g, it) }
 
     fun screenshot(g: Game): File? = media(g, "screenshots") ?: media(g, "titlescreens") ?: media(g, "fanart")
+
+    fun titleShot(g: Game): File? = media(g, "titlescreens")
+
+    /** The picture that can be the front of a box: the flat scan only. A picture of a whole box, or of a screen, is not one. */
+    fun front(g: Game): File? = media(g, "covers")
 
     fun hasArt(g: Game): Boolean = cover(g) != null
 
@@ -807,6 +813,8 @@ sealed interface Screen {
     data object Timeline : Screen
     data class Games(val system: String? = null, val shelf: String? = null) : Screen
     data class Detail(val key: String) : Screen
+    /** A game's page of facts and files, from its options, where [Detail] shows its box (MenuPages.kt). */
+    data class About(val key: String) : Screen
     data object ShelfList : Screen
     data class Menu(val id: String) : Screen
     data object Apps : Screen
@@ -826,6 +834,8 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
 
     var hasAccess by mutableStateOf(Storage.hasAccess())
     var romsRoot by mutableStateOf<File?>(null)
+    /** Folders beside the consoles' that no system here goes by (Library.others). */
+    var others by mutableStateOf<List<String>>(emptyList())
     /** Everything the card holds, hidden games included: what the card reading, saves and emulator setup go by. */
     var cardLibrary by mutableStateOf<Map<String, List<Game>>>(emptyMap())
     /** Games marked finished, oldest mark first; and games hidden from every list. Both are files on the card. */
@@ -1047,6 +1057,10 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
         // Asking the handheld what it offers is not needed for the first picture: do it off to one side.
         scope.launch {
             device = withContext(Dispatchers.IO) { Device.probe(ctx) }
+            // The graphics chip's own name, asked once, and again after a system update (it may bring a new driver).
+            if (prefs.str("gpu.for") != Build.FINGERPRINT) withContext(Dispatchers.Default) { Egl.renderer() }?.let {
+                prefs.put("gpu.name", it); prefs.put("gpu.for", Build.FINGERPRINT); touchSettings()
+            }
             watchTv()
             watchPads()
             panel = withContext(Dispatchers.IO) { runCatching { Panel.state() }.getOrNull() }
@@ -1129,13 +1143,16 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
 
     // ---- RetroArch, set up ahead of time ---------------------------------------------------
 
+    /** How far past the console's own detail the 3D consoles are drawn: as chosen, or what the graphics chip is good for. */
+    fun detail(): Int = Chip.level(prefs.str("ra.detail", Chip.AUTO), prefs.str("gpu.name"))
+
     fun look(): Look = retroid().let { retroid -> Look(
         crt = prefs.str("ra.crt", "GDV Mini Ultra").takeIf { it in RetroPack.crtChoices } ?: "GDV Mini Ultra",
         motion = prefs.str("ra.motion", "Beam simulator").takeIf { it in RetroPack.motionChoices } ?: "Beam simulator",
         motion3d = prefs.str("ra.motion3d", "Beam simulator").takeIf { it in RetroPack.motionChoices } ?: "Beam simulator",
         handheld = prefs.str("ra.handheld", RetroPack.TRUE_LCD).takeIf { it in RetroPack.handheldChoices } ?: RetroPack.TRUE_LCD,
         transparency = prefs.bool("ra.transparency", true),
-        integer = prefs.bool("ra.integer", true), sharp = prefs.bool("ra.sharp", true), saturation = prefs.int("ra.saturation", 100),
+        integer = prefs.bool("ra.integer", true), sharp = prefs.bool("ra.sharp", true) && detail() > Chip.LIGHT, detail = detail(), saturation = prefs.int("ra.saturation", 100),
         white = prefs.str("ra.white", RetroPack.whiteChoices.first()).takeIf { it in RetroPack.whiteChoices } ?: RetroPack.whiteChoices.first(),
         crt3d = prefs.bool("ra.crt3d", true), reconnectByName = padNamesDiffer(),
         n64Modern = prefs.bool("ra.n64modern", true), onePlayer = Players.onePlayer(pads(), tvDisplays().isNotEmpty()),
@@ -1271,7 +1288,7 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
      * Run lighter changes something: Nintendo 64 is drawn at four times its detail in either look, the others only in the
      * sharper one (in the true picture they are at their own resolution already).
      */
-    fun lighterHelps(g: Game): Boolean = canRunLighter(g) && (g.system == "n64" || prefs.bool("ra.sharp", true))
+    fun lighterHelps(g: Game): Boolean = canRunLighter(g) && (g.system == "n64" || (prefs.bool("ra.sharp", true) && detail() > Chip.LIGHT))
 
     fun canRunLighter(g: Game): Boolean {
         if (g.system !in RetroPack.canRunLighter) return false
@@ -2772,12 +2789,14 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
 
     /** The state for sitting in the launcher: lights as chosen, Standard power with the Smart fan, no heat guard. */
     fun deviceHome() {
+        Sticks.end()
         Device.newEpoch()                                  // anything the heat guard still has queued is now out of date
         if (GuardService.asked) { GuardService.asked = false; GuardService.stop(ctx) }
         if (device.canLight) when (prefs.str("dev.lights", "Leave alone")) {
-            "Match the accent" -> Device.lights(ctx, Ink.Accent.toArgb(), prefs.int("dev.lightLevel", 60))
-            "Off" -> Device.lights(ctx, null, 0)
+            "Match the accent" -> Device.lights(ctx, if (Ink.Accent == Ink.Gold) ConsoleColor.GOLD_LIGHT else Ink.Accent.toArgb(), prefs.int("dev.lightLevel", 60))
+            "Off", Sticks.FOLLOW -> Device.lights(ctx, null, 0)
         }
+        Showcase.lights(this)
         if (device.canPower && prefs.bool("dev.power", false)) Device.power(ctx, Power.resting)
     }
 
@@ -2930,9 +2949,10 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
 
     private fun devicePlay(g: Game) {
         used()
+        Sticks.end()                                       // the menus let go of the lights before the game has them
         if (device.canLight && prefs.str("dev.lights", "Leave alone") != "Leave alone") when (prefs.str("dev.lightsPlay", "Same")) {
             "Off" -> Device.lights(ctx, null, 0)
-            "The console's color", "The console's colour" -> ConsoleColor.of(g.system)?.let { Device.lights(ctx, it, prefs.int("dev.lightLevel", 60)) }
+            "The console's color", "The console's colour" -> ConsoleColor.light(g.system)?.let { Device.lights(ctx, it, prefs.int("dev.lightLevel", 60)) }
         }
         if (device.canPower && prefs.bool("dev.power", false)) {
             val p = powerFor(g.system)
@@ -2954,6 +2974,7 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
         val root: File?, val lib: Map<String, List<Game>>, val store: MetaStore, val changed: Boolean,
         val log: Map<String, Played>?, val mine: List<UserShelf>,
         val finished: List<String>?, val hidden: List<String>?,      // null: the file is there but could not be read
+        val others: List<String>,
    )
 
     fun rescan() {
@@ -2975,13 +2996,14 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
                 val dir = Storage.metaDir(ctx, root)
                 val store = if (current.dir == dir) current else MetaStore(dir) { Storage.esdeDir(ctx, root) }
                 val changed = store === current && store.refresh()
+                val rest = root?.let { runCatching { Library.others(it) }.getOrNull() }.orEmpty()
                 store.forgetPictures()
                 lib.keys.forEach { store.system(it) }      // read every gamelist now, away from the screen's thread
                 val history = File(dir, "played.tsv")
                 // A history that exists but could not be read is left alone, never replaced by an empty one.
                 val log = if (logFrom == dir.path) null else if (!history.exists()) emptyMap() else runCatching { PlayLog.parse(history.readText()) }.getOrNull()
                 if (lib != before) runCatching { cacheFile.writeText(LibraryCache.format(lib)) }
-                Scan(root, lib, store, changed, log, UserShelves.load(dir), readMark(dir, Marks.FINISHED), readMark(dir, Marks.HIDDEN))
+                Scan(root, lib, store, changed, log, UserShelves.load(dir), readMark(dir, Marks.FINISHED), readMark(dir, Marks.HIDDEN), rest)
             }
             if (r == null) {
                 cardAway = true
@@ -3000,6 +3022,7 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
             romsRoot = r.root
             prefs.put("lastRoot", r.root?.absolutePath ?: "")
             cardLibrary = r.lib
+            others = r.others
             if (r.store !== meta) {
                 if (!scrape.running) { meta = r.store; metaChanged() }   // a run in progress keeps the store it started with
             } else if (r.changed || wasAway) metaChanged()
@@ -3340,6 +3363,7 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
         val suspect = if (retro) prefs.str("ra.maybe") else ""
         starting = true
         if (!second) Feel.started()
+        Showcase.starting(g)
         scope.launch {
             if (big) {
                 val note = launch { delay(700); say("Checking what else is open…") }

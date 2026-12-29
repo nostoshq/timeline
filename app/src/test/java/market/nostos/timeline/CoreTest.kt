@@ -2061,12 +2061,12 @@ class ExtrasTest {
     @Test fun theCartridgeConsolesAnswerAFrameSooner() {
         val p = RetroPack.Paths("/h", "pkg", "/d", "/a")
         val on = RetroPack.files(Look(), p)
-        for (core in listOf("Nestopia", "Snes9x", "Genesis Plus GX", "Beetle PCE", "Stella", "FinalBurn Neo", "Gambatte", "mGBA")) {
+        for (core in listOf("Nestopia", "Snes9x", "Genesis Plus GX", "Beetle PCE", "Stella", "FinalBurn Neo", "Gambatte")) {
             val cfg = on.getValue("$core/$core.cfg")
             assertTrue(core, cfg.contains("preemptive_frames_enable = \"true\"") && cfg.contains("run_ahead_enabled = \"false\"") && cfg.contains("run_ahead_frames = \"1\""))
             assertTrue(core, cfg.contains("audio_latency = \"48\""))              // and their sound sooner
         }
-        for (core in listOf("SwanStation", "Beetle PSX HW", "Beetle Saturn", "Flycast", "Mupen64Plus-Next"))   // the 3D consoles too, measured
+        for (core in listOf("mGBA", "SwanStation", "Beetle PSX HW", "Beetle Saturn", "Flycast", "Mupen64Plus-Next"))   // the Game Boy Advance and the 3D consoles too, measured
             assertTrue(core, on.getValue("$core/$core.cfg").contains("audio_latency = \"48\""))
         // not on the 3D consoles, where re-running a frame is costly
         assertFalse(on.getValue("SwanStation/SwanStation.cfg").contains("preemptive"))
@@ -2082,6 +2082,46 @@ class ExtrasTest {
         val off = RetroPack.files(Look(lag = "Off"), p).getValue("Snes9x/Snes9x.cfg")
         assertTrue(off.contains("run_ahead_enabled = \"false\"") && off.contains("preemptive_frames_enable = \"false\""))
         assertEquals("Preemptive frames", RetroPack.lagChoices.first())
+    }
+
+    /** Both kinds of lag reduction load a state during play, which in mGBA can break a save being written. */
+    @Test fun gameBoyAdvanceSavesAreKeptFromLagReduction() {
+        val p = RetroPack.Paths("/h", "pkg", "/d", "/a")
+        fun value(text: String, key: String) = text.lines().filter { it.substringBefore('=').trim() == key }.map { it.substringAfter('=').trim().trim('"') }
+        for (lag in RetroPack.lagChoices) {
+            // with every other file for the core too (folders, games): none of them may switch it back on
+            val files = RetroPack.files(Look(lag = lag, m1 = 98, m2 = 101), p, handheld = listOf("gba" to "Game (USA)", "gb" to "Other (USA)"))
+            val mgba = files.getValue("mGBA/mGBA.cfg")
+            assertEquals(lag, listOf("false"), value(mgba, "preemptive_frames_enable"))
+            assertEquals(lag, listOf("false"), value(mgba, "run_ahead_enabled"))
+            for ((path, text) in files) if (path.startsWith("mGBA/") && path != "mGBA/mGBA.cfg")
+                assertFalse("$path $lag", text.contains("preemptive_frames_enable") || text.contains("run_ahead_enabled"))
+            // the others still follow the setting
+            for (core in listOf("Snes9x", "Gambatte")) {
+                val cfg = files.getValue("$core/$core.cfg")
+                assertEquals("$core $lag", listOf((lag == "Preemptive frames").toString()), value(cfg, "preemptive_frames_enable"))
+                assertEquals("$core $lag", listOf((lag == "Run-ahead").toString()), value(cfg, "run_ahead_enabled"))
+            }
+        }
+    }
+
+    /** An update writes over the file 1.10.0 left, keeping what the player added to it. */
+    @Test fun anUpdateSwitchesLagReductionOffForTheGameBoyAdvance() {
+        val home = java.nio.file.Files.createTempDirectory("retro").toFile()
+        val p = RetroPack.Paths(home.path, "pkg", java.io.File(home, "data").path, "/a")
+        val mgba = java.io.File(home, "config/mGBA/mGBA.cfg")
+        val snes = java.io.File(home, "config/Snes9x/Snes9x.cfg")
+        mgba.parentFile!!.mkdirs()
+        for (was in listOf("run_ahead_enabled = \"false\"\npreemptive_frames_enable = \"true\"\n", "run_ahead_enabled = \"true\"\npreemptive_frames_enable = \"false\"\n")) {
+            mgba.writeText("rewind_enable = \"false\"\n" + was + "run_ahead_frames = \"1\"\nrun_ahead_hide_warnings = \"true\"\naudio_latency = \"48\"\n" +
+                "video_smooth = \"false\"\nvideo_scale_integer = \"true\"\nfastforward_ratio = \"3.0\"\n")
+            assertTrue(Runner.writeRetroSetup(Look(), p, emptyList()))
+            val now = mgba.readText()
+            assertTrue(now, now.contains("run_ahead_enabled = \"false\"\npreemptive_frames_enable = \"false\"\n") && now.contains("fastforward_ratio = \"3.0\"\n"))
+            assertEquals(1, now.lines().count { it.startsWith("preemptive_frames_enable") })
+            assertTrue(snes.readText().contains("preemptive_frames_enable = \"true\""))
+        }
+        home.deleteRecursively()
     }
 
     @Test fun aLibraryLaidOutForAnotherFrontEndIsFoundAsItIs() {

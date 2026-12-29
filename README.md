@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/hero.webp" alt="Moving along the timeline from the Atari 2600 to the Wii, opening the Super Nintendo's games and one game's page" width="880">
+  <img src="docs/media/hero.webp" alt="Moving along the consoles from the Atari 2600 to the Super Nintendo, opening its games, turning a box over to read the back, and going on to the Nintendo 64" width="880">
 </p>
 
 Timeline replaces your handheld's home screen with the consoles you own games for, in the order they came out: the
@@ -33,19 +33,28 @@ It is free, it collects nothing, and it never includes games or console files. Y
 Setup walks you through everything else.
 
 <p align="center">
-  <img src="docs/media/shot-console.png" alt="A console's games: the list, and the highlighted game's cover and details" width="49%">
-  <img src="docs/media/shot-game.png" alt="A game's page: cover, screenshot, release date, maker, players and a short description" width="49%">
+  <img src="docs/media/shot-console.png" alt="A console's games as boxes, with the years they came out in lights below" width="49%">
+  <img src="docs/media/shot-game.png" alt="The back of a box: a screenshot, a short description, the year, players, kind and who made it" width="49%">
 </p>
 
 ## What it does
 
 ### Every console, in the order it arrived
 
-One list, oldest to newest, each console with its launch year and its games. Shelves of your own, favorites, games
-you've finished, a search, and a Surprise me for when you can't choose. Each game's page carries its cover and a
-screenshot, fetched from libretro's thumbnail collection when you ask, and its release date, maker, players and
-description when your library's gamelists have them; libraries set up for ES-DE and RetroBat are read as they are.
-When a game you own came out on today's date, the home screen says so: *31 years ago today*.
+The consoles stand in a row, oldest to newest, each one a photograph in a clean outline with a light for its place in
+time. Open one and its games are boxes, in the size and case that console's games came in. Press X to turn a box over
+and read the back: a screenshot, a short description, the year, the players and who made it. SELECT sorts them by year,
+title, genre, players, studio, last played or time played, and the lights under the list change to match.
+
+Covers and screenshots come from libretro's thumbnail collection when you ask for them, and descriptions, years and
+studios from your library's gamelists when they have them. Libraries set up for ES-DE and RetroBat are read as they are.
+There are shelves of your own, favorites, games you've finished, a Surprise me for when you can't choose, and a search
+that finds games, consoles, studios, genres and years. When a game you own came out on today's date, SELECT on the home
+screen opens it. If you'd rather have plain lists, **Settings, Display, Menus** has them.
+
+**A console with no photograph** stands on the home screen as three of its own game boxes, and a game with no cover
+gets a plain box with its name on it. You can [add a picture of your own](docs/folders.md#pictures-of-consoles) for any
+console: one PNG with a transparent background, and Timeline draws the outline and the line drawing from it.
 
 ### The picture of the era
 
@@ -66,10 +75,11 @@ a single choice in Settings, Picture, Signal, and you can change any of them.
   Genesis's measured color levels, and an American set's bluer white.
 - **The beam simulator.** On 120 Hz screens, Blur Busters' CRT beam simulator lights each picture for half the time,
   the way a tube did, so moving scenes stay sharp instead of smearing. Black frames are there as the plainer choice.
-- **The 3D consoles** drawn sharper than the consoles could: the PlayStation at four times its detail, the Nintendo 64 at
-  eight and the Dreamcast at four, each brought back to its console's lines for the CRT, and the 480-line consoles
-  without gaps between their lines, as an interlaced picture looked. The true picture, with the PlayStation's
-  dithering and wobble, is one switch away.
+- **The 3D consoles** drawn sharper than the consoles could, as far as your graphics chip can carry it. On a strong one
+  that is the PlayStation at four times its detail, the Nintendo 64 at eight and the Dreamcast at four. Weaker chips
+  start lower, and you can choose. Each picture is brought back to its console's lines for the CRT, and the 480-line
+  consoles are drawn without gaps between their lines, as an interlaced picture looked. The true picture, with the
+  PlayStation's dithering and wobble, is one switch away.
 - **GameCube, Wii and PlayStation 2** get a 480-line television written for Dolphin and ARMSX2.
 - **Game Boy, Game Boy Color, Game Boy Advance, Game Gear and DS** look as their screens did: the Game Boy's green dot
   matrix and smear, the Color's washed-out color, the Advance's darker unlit screen. L1 and R1 put a Game Boy game on
@@ -100,11 +110,11 @@ In your hands, the handheld's own controls are player one, and each controller y
 GameCube and Wii games, the first controller you connect also plays as player one. Settings, Controls, Buttons by
 system sets what each button does on each console, in RetroArch and Dolphin alike.
 Docked to a television, games are set for 60 Hz, which every television shows, and the phosphor mask is drawn wider
-so the dock's scaling doesn't make it shimmer. Timeline runs on 4:3 handhelds like the
-Retroid Pocket Nova and on 16:9 ones, using the whole screen.
+so the dock's scaling doesn't make it shimmer. Timeline is tuned for 4:3 handhelds like
+the Retroid Pocket Nova and lays itself out for square, 16:9 and longer screens too.
 
 <p align="center">
-  <img src="docs/media/shot-wide.png" alt="The timeline on a 16:9 screen" width="880">
+  <img src="docs/media/shot-wide.png" alt="The home screen at 16:9" width="880">
 </p>
 
 ### Made with Retroid devices in mind
@@ -188,14 +198,22 @@ lists every folder name and file type.
 ScummVM, DOOM and Quake open in RetroArch too. PSP, Xbox, 3DS, Wii U and PS Vita open in their own emulators if you
 install them yourself.
 
+The Vectrex, SG-1000, Atari 7800, Atari Lynx, Sega 32X, Virtual Boy, Neo Geo Pocket, WonderSwan and Pokémon Mini have
+folders too, and open in RetroArch. They were set up from each core's own documentation and have not been played through
+Timeline yet, so treat them as a starting point. A folder Timeline has no console for is left alone, and **Settings,
+Library** names it. [Adding a console](CONTRIBUTING.md#adding-a-console) takes a few lines.
+
 ## Devices
 
-Built and tested on a Retroid Pocket Nova (Android 13, 1280 x 960 at 120 Hz), and laid out for 16:9 screens. It
-should run on any Android 10 or newer handheld with a 64-bit ARM processor. [What has been tried, and what works on
+Timeline needs Android 11 or newer and a 64-bit ARM processor, and it is made for devices with one screen. It is built
+and tested on a Retroid Pocket Nova (Android 13, 1280 x 960 at 120 Hz). The interface has been checked at 4:3, square,
+16:9 and 20:9 on an emulator, and other handhelds have not been tried by us. [What has been tried, and what works on
 each](docs/devices.md).
 
 ## Known issues
 
+- Only a Retroid Pocket Nova's speed has been measured. On another device the 3D consoles start at a level chosen from
+  the name of its graphics chip. If a game stutters, step down in **Settings, Picture, 3D consoles: how much detail**.
 - Games made for 50 Hz European televisions move a little unevenly on 60 and 120 Hz screens. Nothing can fix that
   short of a 50 or 100 Hz screen.
 - RetroArch has to download its own cores, so that step of setup happens inside RetroArch, with Timeline naming
@@ -232,7 +250,8 @@ maintains the cores and shaders they run. In particular: Space Grotesk by Floria
 Project Authors (SIL Open Font License); the CRT beam simulator by Mark Rejhon of Blur Busters and Timothy Lottes
 (MIT); GDV Mini Ultra by guest(r), with work by DariusG (GPL-2.0-or-later); the Retroid Pocket Nova display calibration
 by pippopapera (MIT); ES-DE's Android launch rules (MIT); pictures from the libretro-thumbnails collection; and for
-arcade games, scraping using Arcade Database by motoschifo. Every game shown here is made up for these pictures.
+arcade games, scraping using Arcade Database by motoschifo. The photographs of consoles are by Evan Amos, who gave them to
+the public domain. Every game shown here is made up for these pictures.
 [Full notices](NOTICE.md).
 
 ## From NOSTOS

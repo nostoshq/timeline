@@ -22,7 +22,18 @@ controls inside Dolphin.
 setup. Setup's ARMSX2 step opens it.
 
 **No cover art.** **Settings, Scraper, Scrape now.** Games named with the No-Intro and Redump naming conventions are
-found best.
+found best. Until then a game has a plain box with its name on it.
+
+**A console shows boxes instead of its picture.** Timeline has no photograph of that one. [You can add
+one](folders.md#pictures-of-consoles).
+
+**The home screen shows plain lists.** The boxes and consoles are drawn with OpenGL ES 3. If a device can't do that, the
+lists take over, and **Settings, Display, Menus** says so.
+
+**The menus are slow.** **Settings, Display, Menus** to Classic list asks much less of the device.
+
+**A console's folder doesn't show up.** **Settings, Library, Other folders** names the folders Timeline has no console
+for. If yours is there, check its name against the [folder guide](folders.md).
 
 **An emulator download is refused.** Timeline only installs a download signed by the emulator's own developers. If
 one is refused, the download was damaged or wasn't the real thing. Try again on another network, or install it
@@ -31,7 +42,8 @@ yourself from the developers' site; setup moves on once it is installed.
 **A game stutters, or its sound crackles.** If the top of Timeline's screen says **Battery saver on**, that is the
 reason: Android's battery saver holds the processor back. Switch it off in Android's quick settings. Otherwise, close
 other apps in the background: **Settings, Close everything in the background**. A game whose last sitting had more
-than 5% of its pictures late says so on its page (Retroid devices), and X there runs it lighter.
+than 5% of its pictures late says so on its Details page, in the game's options (Retroid devices), and X there runs it
+lighter. For every 3D game at once, step down in **Settings, Picture, 3D consoles: how much detail**.
 
 **A PlayStation, Saturn, Sega CD or TurboGrafx-CD game opens the Console files page instead of starting.** That
 console can't start without a file from the console itself, and Timeline didn't find one. The page says which file

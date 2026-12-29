@@ -97,8 +97,8 @@ spare, and the beam's dark refresh would halve what is left.
 ## The 3D consoles
 
 The PlayStation, Nintendo 64, Saturn and Dreamcast drew low-resolution 3D. Timeline draws them sharper than the
-consoles could, at the largest whole multiple each keeps smooth on a Retroid Pocket Nova, then brings the picture back
-to the console's own lines for the CRT:
+consoles could, then brings the picture back to the console's own lines for the CRT. At Full detail each is at the
+largest whole multiple it keeps smooth on a Retroid Pocket Nova:
 
 - **PlayStation** at four times its detail, 960 lines, with clean edges and without its dithering and the wobble of its
   corners. At eight times the graphics chip ran flat out and pictures came late.
@@ -106,6 +106,20 @@ to the console's own lines for the CRT:
 - **Saturn** at its own resolution, its interlaced hi-res games drawn field by field as a set drew them.
 - **Dreamcast** at four times, 2560 by 1920, averaged down to 1280 by 960, with far textures kept sharp. Drawn the
   compatible way, through OpenGL, it stays at twice.
+
+Full asks a lot of a graphics chip, so there are three levels. **Settings, Picture, 3D consoles: how much detail** starts
+at By this device, which picks one from the chip's name, and you can set any of them yourself:
+
+| | Full | Middle | Light |
+|---|---|---|---|
+| PlayStation | 4 times | 2 times | its own |
+| Nintendo 64 | 2560 by 1920 | 1280 by 960 | 640 by 480 |
+| Dreamcast | 2560 by 1920 | 1280 by 960 | its own, 640 by 480 |
+| GameCube and Wii | 3 times | 2 times | their own |
+| Chosen for | Adreno 725 to 799 and 820 up, Immortalis, Xclipse 940 up | Adreno 630 to 699 and 710 to 720, Mali-G77, G78 and G610 up, other Xclipse, and any chip Timeline doesn't know | Adreno below 630, smaller Mali, PowerVR |
+
+The television's lines stay the console's own at every level. Only Full was measured, on a Retroid Pocket Nova. The other
+two were worked out from how much of that chip was left over.
 
 Switch **3D consoles: sharper than the console** off for the true picture: the PlayStation at its own resolution, with
 its 15-bit color, its dithering and the wobble of its corners; the Nintendo 64 averaged back to its own 320 by 240,
@@ -116,8 +130,8 @@ A picture of 480 lines sent to a television, by any cable including RGB, is draw
 consoles sent their lines interlaced, and on a set each field filled the other's gaps. Through the Dreamcast's VGA box,
 each line is drawn as its own beam, as a monitor showed it. This holds in either look.
 
-A game that struggles can be run at its own resolution from its page: **Options, Run lighter**. After a sitting with
-more than 5% of its pictures late, the page says so and X does the same.
+A game that struggles can be run at its own resolution: START, then **Run lighter**. After a sitting with
+more than 5% of its pictures late, its Details page says so and X there does the same.
 
 ## GameCube, Wii and PlayStation 2
 

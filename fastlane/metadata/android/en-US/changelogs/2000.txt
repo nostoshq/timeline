@@ -1,0 +1,5 @@
+Game Boy Advance saves are protected from a fault in the mGBA core.
+New menus: photographs of the consoles, and games as boxes you can turn over.
+Seven ways to sort, and a search that finds consoles, studios, genres and years.
+Nine more consoles. The 3D consoles start at a detail that suits your graphics chip.
+Needs Android 11 or newer.

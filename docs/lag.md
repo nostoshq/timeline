@@ -23,12 +23,16 @@ It costs nothing while you're not pressing anything and a little each time you d
 | Stella (Atari 2600) | 22% | 28% | 120 a second, none late |
 | FinalBurn Neo (arcade) | 19% | 24% | 120 a second, none late |
 | Gambatte (Game Boy, Game Boy Color) | 13% | 16% | 120 a second, none late |
-| mGBA (Game Boy Advance) | 24% | 35% | 120 a second, none late |
 
 Percent of one processor core. It is left off where it can't work or would cost too much: MAME 2003-Plus (its save
 states aren't repeatable, which preemptive frames needs), the Nintendo DS (several megabytes to copy every frame), and
 the 3D consoles. **Settings, Picture, Lag reduction on 8 and 16-bit** switches between preemptive frames, run-ahead
 and off.
+
+It is also left off for the Game Boy Advance, to protect its saves. Preemptive frames and run-ahead both load a state
+while you play, and the mGBA core has a fault there: in games with 128 KB saves, a state loaded while the game is saving
+sends the rest of the save to the wrong place. With a button pressed during the save, 36 saves of 36 were damaged in our
+test.
 
 ## A shorter queue to the screen
 

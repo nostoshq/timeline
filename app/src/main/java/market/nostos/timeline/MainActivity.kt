@@ -521,11 +521,14 @@ fun LauncherRoot(app: AppState, idleFor: () -> Long, inFront: () -> Boolean, gra
                 if (!app.hasAccess) {
                     PermissionGate(grant)
                 } else {
+                    val menus = Showcase.on(app)                          // the boxes and consoles, drawn under every page
+                    if (menus) MenuLayer(Modifier.fillMaxSize())
                     ScreenHost(app) { screen ->
                         when (screen) {
-                            Screen.Timeline -> TimelineScreen()
-                            is Screen.Games -> GamesScreen(screen)
-                            is Screen.Detail -> DetailScreen(screen)
+                            Screen.Timeline -> if (menus) MenuHome() else TimelineScreen()
+                            is Screen.Games -> if (menus) MenuReel(screen) else GamesScreen(screen)
+                            is Screen.Detail -> if (menus) MenuReel(screen) else DetailScreen(screen)
+                            is Screen.About -> DetailScreen(Screen.Detail(screen.key), about = true)
                             Screen.ShelfList -> ShelfListScreen()
                             is Screen.Menu -> MenuScreen(screen)
                             Screen.Apps -> AppsScreen()

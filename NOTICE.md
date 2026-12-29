@@ -14,6 +14,7 @@ It includes work by others, used under their licenses. The full license texts ar
 | Game Boy Color boot palettes (the palette tables and how the Color chose one for a Game Boy cartridge), from SameBoy's boot ROM | Lior Halphon | MIT, as the Expat License ([text](LICENSES/MIT-SameBoy.txt)) | `GbLooks.kt`: a Game Boy game's Game Boy Color screen |
 | Retroid Pocket Nova display calibration (`gamma22.npatch`) | pippopapera | MIT ([text](LICENSES/MIT-nova-display-calibration.txt)) | `app/src/main/assets/display`, offered on that device only |
 | Emulator launch details (package and activity names, how each emulator is handed a game), following ES-DE's Android rules | Northwestern Software AB, Leon Styhre, Alec Lofquist | MIT ([text](LICENSES/MIT-ES-DE.txt)) | `Emulators` in `Core.kt` |
+| Photographs of 22 consoles, cut out, straightened and recolored to match one another | Evan Amos ([Vanamo Online Game Museum](https://commons.wikimedia.org/wiki/User:Evan-Amos)) | Public domain, listed below | `app/src/main/assets/menus/consoles`: the consoles on the home screen |
 | Kotlin standard library, Jetpack Compose and AndroidX | The Kotlin and Android Open Source Project authors | Apache-2.0 ([text](LICENSES/Apache-2.0.txt)) | the app's code |
 | Coil | Coil Contributors | Apache-2.0 ([text](LICENSES/Apache-2.0.txt)) | loading cover art |
 | OkHttp and Okio | Square, Inc. | Apache-2.0 ([text](LICENSES/Apache-2.0.txt)) | inside Coil |
@@ -22,6 +23,36 @@ It includes work by others, used under their licenses. The full license texts ar
 
 The Game Boy Color screen follows Pokefan531's model of that console's colors, the one Gambatte's accurate color
 correction uses; Timeline works the same numbers itself.
+
+## The console photographs
+
+Each was released into the public domain by its photographer, Evan Amos. The line drawings beside them were made from
+them. The names and logos on the consoles belong to the companies that made them.
+
+| Console | Original on Wikimedia Commons |
+|---|---|
+| Atari 2600 | [Atari-2600-Woody-FL.jpg](https://commons.wikimedia.org/wiki/File:Atari-2600-Woody-FL.jpg) |
+| Arcade | [PlayChoice-10_Superdeluxe_arcade_cabinet.jpg](https://commons.wikimedia.org/wiki/File:PlayChoice-10_Superdeluxe_arcade_cabinet.jpg) |
+| NES | [Nintendo-Entertainment-System-NES-Console-FL.jpg](https://commons.wikimedia.org/wiki/File:Nintendo-Entertainment-System-NES-Console-FL.jpg) |
+| Master System | [Sega-Master-System-Console-FL.jpg](https://commons.wikimedia.org/wiki/File:Sega-Master-System-Console-FL.jpg) |
+| TurboGrafx-16 | [NEC-TurboGrafx-16-Console-FL-Cover.jpg](https://commons.wikimedia.org/wiki/File:NEC-TurboGrafx-16-Console-FL-Cover.jpg) |
+| Genesis | [Sega-Genesis-Mod1-Bare.jpg](https://commons.wikimedia.org/wiki/File:Sega-Genesis-Mod1-Bare.jpg) |
+| Game Boy | [Game-Boy-FL.jpg](https://commons.wikimedia.org/wiki/File:Game-Boy-FL.jpg) |
+| TurboGrafx-CD | [NEC-TurboGrafx-16-CD-FL.jpg](https://commons.wikimedia.org/wiki/File:NEC-TurboGrafx-16-CD-FL.jpg) |
+| Super Nintendo | [Nintendo-Super-NES-Console-FL.jpg](https://commons.wikimedia.org/wiki/File:Nintendo-Super-NES-Console-FL.jpg) |
+| Game Gear | [Sega-Game-Gear-Handheld-01.jpg](https://commons.wikimedia.org/wiki/File:Sega-Game-Gear-Handheld-01.jpg) |
+| Sega CD | [Sega-CD-Base-Mk2-Bare-Front.jpg](https://commons.wikimedia.org/wiki/File:Sega-CD-Base-Mk2-Bare-Front.jpg) |
+| PlayStation | [Sony-PlayStation-5501-Console-FL.jpg](https://commons.wikimedia.org/wiki/File:Sony-PlayStation-5501-Console-FL.jpg) |
+| Saturn | [Sega-Saturn-Console-NA-Mk-I-FL.jpg](https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-NA-Mk-I-FL.jpg) |
+| Nintendo 64 | [Nintendo-64-Console-FL.jpg](https://commons.wikimedia.org/wiki/File:Nintendo-64-Console-FL.jpg) |
+| Game Boy Color | [Nintendo-Game-Boy-Color-FL.jpg](https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Color-FL.jpg) |
+| Dreamcast | [Sega-Dreamcast-Console-FL.jpg](https://commons.wikimedia.org/wiki/File:Sega-Dreamcast-Console-FL.jpg) |
+| PlayStation 2 | [Sony-PlayStation-2-30001-Console-FL.jpg](https://commons.wikimedia.org/wiki/File:Sony-PlayStation-2-30001-Console-FL.jpg) |
+| Game Boy Advance | [Nintendo-Game-Boy-Advance-Milky-Blue-FL.jpg](https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Milky-Blue-FL.jpg) |
+| GameCube | [Nintendo-GameCube-Console-FL.jpg](https://commons.wikimedia.org/wiki/File:Nintendo-GameCube-Console-FL.jpg) |
+| Xbox | [Xbox-Console-FL.jpg](https://commons.wikimedia.org/wiki/File:Xbox-Console-FL.jpg) |
+| Nintendo DS | [Nintendo-DS-Lite-Black-Open.jpg](https://commons.wikimedia.org/wiki/File:Nintendo-DS-Lite-Black-Open.jpg) |
+| Wii | [Wii-Console.png](https://commons.wikimedia.org/wiki/File:Wii-Console.png) |
 
 ## Not included
 
@@ -47,4 +78,4 @@ affiliated with, endorsed by or supported by any of them.
 ## Pictures in this repository
 
 Every game in the screenshots and recordings is made up: titles, studios, covers and in-game pictures were all drawn
-for them. No real game, character, logo or box art appears.
+for them. The consoles are photographs of the real ones, listed above. No real game, character or box art appears.

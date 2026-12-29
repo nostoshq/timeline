@@ -1,4 +1,4 @@
-Timeline replaces your handheld's home screen with the consoles you own games for, in the order they came out, from the Atari 2600 to the Wii. Pick a console, pick a game, and it opens in the right emulator with the right settings already in place.
+Timeline replaces your handheld's home screen with the consoles you own games for, in the order they came out, from the Atari 2600 to the Wii. Each console is a photograph, and its games are boxes you can turn over and read. Pick one, and it opens in the right emulator with the right settings already in place.
 
 First-time setup does the work: it makes your games folder, installs RetroArch, Dolphin and ARMSX2 from their own developers (checked against their signing certificates), offers melonDS for DS games on two screens, names the RetroArch cores to download, fetches the shader collection, and checks the files a few consoles need from the console itself.
 
@@ -6,7 +6,9 @@ The picture of the era: the signal each console reached a television by, five CR
 
 Less lag, measured: a frame sooner on the 8 and 16-bit consoles, a shorter picture queue, and sound 80 ms sooner on cartridge consoles.
 
-Saves copied to your SD card each time you come back from a game, with earlier versions kept. Shelves of your own, favorites, finished games, search, and the games that came out on this day.
+Saves copied to your SD card each time you come back from a game, with earlier versions kept. Shelves of your own, favorites, finished games, seven ways to sort, and a search that finds games, consoles, studios, genres and years.
+
+Made for devices with one screen, Android 11 or newer. Tuned for 4:3 handhelds, and laid out for square, 16:9 and longer screens too.
 
 Timeline includes no games, BIOS files or emulators. You bring your games, from things you own. It has no account and collects nothing.
 

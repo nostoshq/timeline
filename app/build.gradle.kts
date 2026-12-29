@@ -15,10 +15,10 @@ android {
 
     defaultConfig {
         applicationId = "market.nostos.timeline"
-        minSdk = 29
+        minSdk = 30
         targetSdk = 34
-        versionCode = 1100
-        versionName = "1.10.0"
+        versionCode = 2000
+        versionName = "2.0.0"
     }
     // Release builds are signed only when a keystore.properties file sits beside this project (it is never committed):
     //   storeFile=timeline-release.jks
@@ -53,6 +53,10 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    // A call that is newer than minSdk compiles, and then fails on the older device. ./gradlew lintDebug finds it here.
+    lint {
+        checkOnly += "NewApi"
     }
     testOptions {
         unitTests.isReturnDefaultValues = true

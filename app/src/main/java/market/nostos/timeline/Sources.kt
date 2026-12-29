@@ -6,7 +6,9 @@ package market.nostos.timeline
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
@@ -107,12 +109,24 @@ object Downloads {
         }
     }
 
+    /** The first [most] bytes of a stream, or all of it if shorter. InputStream.readNBytes is only there from Android 13. */
+    fun upTo(s: InputStream, most: Int): ByteArray {
+        val out = ByteArrayOutputStream()
+        val block = ByteArray(16 shl 10)
+        while (out.size() < most) {
+            val n = s.read(block, 0, minOf(block.size, most - out.size()))
+            if (n < 0) break
+            out.write(block, 0, n)
+        }
+        return out.toByteArray()
+    }
+
     /** A small text answer (a listing, a release description), at most 2 MB; null on any failure. */
     fun text(url: String): String? = runCatching {
         val c = open(url)
         try {
             if (c.responseCode !in 200..299) return null
-            c.inputStream.use { s -> String(s.readNBytes(2 shl 20)) }
+            c.inputStream.use { s -> String(upTo(s, 2 shl 20)) }
         } finally { c.disconnect() }
     }.getOrNull()
 

@@ -57,6 +57,9 @@ object Thumbnails {
         "gbc" to "Nintendo - Game Boy Color", "dreamcast" to "Sega - Dreamcast", "ps2" to "Sony - PlayStation 2",
         "gba" to "Nintendo - Game Boy Advance", "gc" to "Nintendo - GameCube", "xbox" to "Microsoft - Xbox",
         "nds" to "Nintendo - Nintendo DS", "psp" to "Sony - PlayStation Portable", "wii" to "Nintendo - Wii",
+        "vectrex" to "GCE - Vectrex", "sg-1000" to "Sega - SG-1000", "atari7800" to "Atari - 7800", "atarilynx" to "Atari - Lynx",
+        "sega32x" to "Sega - 32X", "virtualboy" to "Nintendo - Virtual Boy", "ngp" to "SNK - Neo Geo Pocket Color",
+        "wonderswan" to "Bandai - WonderSwan Color", "pokemini" to "Nintendo - Pokemon Mini",
         "n3ds" to "Nintendo - Nintendo 3DS", "psvita" to "Sony - PlayStation Vita", "wiiu" to "Nintendo - Wii U",
    )
 

@@ -65,7 +65,7 @@ import java.util.TimeZone
 private fun two(n: Int): String = n.toString().padStart(2, '0')
 
 /** Opens a game's page, remembering the list it came from so L1 and R1 can step through it. */
-private fun AppState.page(key: String, list: List<String>, from: List<String>) {
+internal fun AppState.page(key: String, list: List<String>, from: List<String>) {
     browse = list
     browseFrom = from
     push(Screen.Detail(key))
@@ -488,7 +488,7 @@ private fun GameCard(cursor: Cursor, games: List<Game>, shelf: AppState.Shelf?, 
 // ------------------------------------------------------------------------------------ Detail
 
 @Composable
-fun DetailScreen(screen: Screen.Detail) {
+fun DetailScreen(screen: Screen.Detail, about: Boolean = false) {
     val app = LocalApp.current
     val g = app.find(screen.key)
     if (g == null) {
@@ -513,7 +513,7 @@ fun DetailScreen(screen: Screen.Detail) {
     val pickDisc = g.discs.size > 1 && !emulatorId.startsWith("ra:")
     fun play() = app.play(g, if (pickDisc) g.discs.getOrNull(disc) else null)
     fun step(d: Int) {
-        if (at >= 0 && list.size > 1) app.replace(Screen.Detail(list[(at + d).mod(list.size)]))
+        if (at >= 0 && list.size > 1 && !about) app.replace(Screen.Detail(list[(at + d).mod(list.size)]))
     }
     OnKey { k ->
         when (k) {
@@ -538,7 +538,7 @@ fun DetailScreen(screen: Screen.Detail) {
         if (offerLighter) add("X" to "Run lighter")
         if (pickDisc) add("◀ ▶" to "Disc")
         if (more > 0) add("▲ ▼" to "Read")
-        if (at >= 0 && list.size > 1) add("L1 R1" to "Previous, next")
+        if (at >= 0 && list.size > 1 && !about) add("L1 R1" to "Previous, next")
         add("START" to "Options")
     }
     // The place in the list only: while discs are being chosen, the lit disc button says which one.
@@ -861,6 +861,8 @@ private fun menu(app: AppState, id: String): MenuDef = when {
             val plan = Runner.plan(app.ctx, app.emulatorFor(g), g.path)
             val on = app.userShelves.count { g.key in it.keys }
             MenuDef(listOf(shortTitle(g.title), "Options"), listOf(
+                *(if (Showcase.on(app)) arrayOf(Item("Details", "", "Its description, its files and what it opens in" + (if (g.discs.size > 1) ", with a choice of disc." else "."),
+                    onA = { app.push(Screen.About(g.key)) })) else emptyArray()),
                 Item("Favorite", if (g.key in app.favorites) "Yes" else "No",
                     "Favorites get a shelf of their own at the top of Shelves.", onStep = { app.toggleFavorite(g) }),
                 Item("Finished", if (g.key in app.finished) "Yes" else "No",
@@ -893,6 +895,7 @@ private fun menu(app: AppState, id: String): MenuDef = when {
                     onA = {
                         if (app.hide(g)) {
                             app.pop()                                               // these options
+                            while (app.current == Screen.About(g.key) || app.current == Screen.Menu("game:" + g.key)) app.pop()
                             if (app.current is Screen.Detail) app.pop()             // and its page, which would show a game no longer listed
                             app.say("${g.title} is hidden. Settings, Library, Hidden games brings it back.")
                         }
@@ -1106,7 +1109,14 @@ private fun menu(app: AppState, id: String): MenuDef = when {
             footer = (if (app.total == 1) "1 game on the card" else "${app.total} games on the card") + "  ·  " + if (left == 0) "all set" else "$left to go")
     }
     id == "library" -> MenuDef(settings("Library"), listOf(
-        Item("Sort games by", app.sortMode, "How each system's list is ordered. SELECT changes it from inside a list too. Shelves keep their own order.", onStep = { d ->
+        if (Showcase.on(app)) {
+            val all = Order.entries.filter { it != Order.Given }
+            val now = all.firstOrNull { it.name == app.prefs.str("ui.order") } ?: Order.Year
+            Item("Sort games by", now.label, now.about + " SELECT changes it from inside a list too. Shelves keep their own order.", onStep = { d ->
+                Showcase.sort(app, all[(all.indexOf(now) + d).mod(all.size)])
+                app.touchSettings()
+            })
+        } else Item("Sort games by", app.sortMode, "How each system's list is ordered. SELECT changes it from inside a list too. Shelves keep their own order.", onStep = { d ->
             app.sortMode = Sorting.modes[(Sorting.modes.indexOf(app.sortMode) + d).mod(Sorting.modes.size)]
             app.prefs.put("sort", app.sortMode)
         }),
@@ -1121,6 +1131,8 @@ private fun menu(app: AppState, id: String): MenuDef = when {
         }),
         Item("Scraped data folder", app.meta.dir.absolutePath, "Pictures, descriptions, play history and your own shelves live here, so they travel with the card."),
         Item("Games found", app.total.toString()),
+        *app.others.let { l -> if (l.isEmpty()) emptyArray() else arrayOf(Item("Other folders", l.size.toString(),
+            "Timeline has no system for ${FirstRun.listed(l.take(8))}${if (l.size > 8) " and ${l.size - 8} more" else ""}, so ${if (l.size == 1) "that folder is" else "those folders are"} left alone.")) },
         Item("Hidden games", app.hiddenGames().size.let { if (it == 0) "None" else it.toString() },
             "Games taken out of the lists from their options. Nothing is deleted; any of them can come back.", onA = { app.push(Screen.Menu("hidden")) }),
         Item("Space on the card", app.romsRoot?.let { "${Sizes.bytes(it.usableSpace)} free of ${Sizes.bytes(it.totalSpace)}" } ?: ""),
@@ -1145,14 +1157,19 @@ private fun menu(app: AppState, id: String): MenuDef = when {
         },
    ) + (if (app.panelPending) listOf(Item("Restart to finish", "", "The new color takes effect when the Nova starts again. Press A to restart it now.",
         onA = { app.restartDevice() })) else emptyList()) + listOf(
+        app.choice("Menus", "ui.menus", listOf(Showcase.NEW, Showcase.CLASSIC),
+            if (Showcase.broken) "This device could not draw the boxes and consoles, so the lists are used. Restarting Timeline tries again."
+            else "Boxes and consoles shows every game as a box you can pick up and turn over. Classic list shows plain lists, and asks less of an older device."),
+   ) + (if (Showcase.on(app)) emptyList() else listOf(
         app.toggle("Covers on the home page", "homeCovers", true, "A row of box art under each system's name.") { app.homeCovers = it },
+   )) + listOf(
         app.toggle("24-hour clock", "clock24", false) { app.clock24 = it },
         Item("Brightness", if (app.brightness > 0) "${(app.brightness * 100 + 254) / 255}%" else "",
             if (app.device.bridge) "Left and right, a step at a time. Android's automatic brightness is switched off when you use it." else "Not offered by this device.",
             onStep = { d -> if (app.device.bridge) app.stepBrightness(d) }),
         Item("Rest screen stays lit", app.restAlways,
             "The rest screen is the dim drifting clock. Always keeps it lit at a low light instead of the screen going dark, and it is " +
-                "also what you see when you wake the Nova from the launcher. Lit, it draws a little battery every hour; " +
+                "also what you see when you wake the device from the launcher. Lit, it draws a little battery every hour. " +
                 "While charging keeps it lit only on the charger.", onStep = { d ->
                 val m = app.restModes
                 app.restAlways = m[(m.indexOf(app.restAlways).coerceAtLeast(0) + d).mod(m.size)]
@@ -1257,6 +1274,11 @@ private fun menu(app: AppState, id: String): MenuDef = when {
                     "times with clean edges and no wobble, Dreamcast at four, GameCube and Wii at three. Nintendo 64 is drawn at eight times " +
                     "either way (Pokémon Snap at four). 480-line pictures sent to a television show without gaps between their lines, as the " +
                     "set blended them; the Dreamcast's VGA box keeps its lines, like a monitor."),
+            app.choice("3D consoles: how much detail", "ra.detail", Chip.choices,
+                "The figures above are Full. Middle draws PlayStation and Dreamcast at twice, Nintendo 64 at four times, and GameCube and Wii at twice. " +
+                    "Light keeps to the consoles' own detail, with Nintendo 64 at twice. By this device goes by the graphics chip: " +
+                    "${app.prefs.str("gpu.name").ifEmpty { "not read yet" }}, so ${Chip.names[Chip.level(Chip.AUTO, app.prefs.str("gpu.name"))]}. " +
+                    "Only Full on a Retroid Pocket Nova has been measured, so step down if a game stutters."),
             app.toggle("3D consoles: CRT look", "ra.crt3d", true,
                 "PlayStation, Saturn, Nintendo 64, Dreamcast, GameCube and Wii through the same CRT as the television consoles, with scanlines at each " +
                     "console's own number of lines and the extra detail kept in them. Off draws them clean."),
@@ -1280,7 +1302,8 @@ private fun menu(app: AppState, id: String): MenuDef = when {
             app.toggle("Rewind on 8 and 16-bit", "ra.rewind", false, "Hold the rewind hotkey to run a game backwards. Costs a little speed and memory."),
             app.choice("Lag reduction on 8 and 16-bit", "ra.lag", RetroPack.lagChoices,
                 "Preemptive frames has the game answer a button a frame sooner (a sixtieth of a second) by quietly re-running the last frame only when a button changes. " +
-                    "Run-ahead does the same on every frame and costs more. For the cartridge consoles and the handhelds."),
+                    "Run-ahead does the same on every frame and costs more. For the cartridge consoles and the handhelds. " +
+                    "Game Boy Advance games are left out to protect their saves."),
             Item("Shader collection", if (app.shadersReady(paths)) "In place" else "Not there yet",
                 if (paths == null) "RetroArch is not installed yet."
                 else "The screens above need RetroArch's shader collection. Press A to fetch it from libretro (about 55 MB).",
@@ -1403,8 +1426,8 @@ private fun menu(app: AppState, id: String): MenuDef = when {
             Item("This device", d.model.ifEmpty { "Unknown" },
                 if (d.bridge) "The maker's settings service was found, so the controls below work. Each is off until you switch it on, and each was measured on a Retroid Pocket Nova."
                 else "The maker's settings service was not found here, so lights, fan and power stay with Android."),
-            app.choice("Stick lights", "dev.lights", listOf("Leave alone", "Off", "Match the accent"),
-                if (d.canLight) "Match the accent lights both sticks in the launcher's color." else none) { app.deviceHome() },
+            app.choice("Stick lights", "dev.lights", listOf("Leave alone", Sticks.FOLLOW, "Match the accent", "Off"),
+                if (d.canLight) "Follow the menus lights the sticks in the color of the system in hand. Match the accent keeps both in the launcher's color." else none) { app.deviceHome() },
             app.choice("Lights while playing", "dev.lightsPlay", listOf("Same", "Off", "The console's color"),
                 if (d.canLight) "Off saves a little battery. The console's color gives each system its own: green for Nintendo 64, orange for Dreamcast." else none),
             Item("Light brightness", "${app.prefs.int("dev.lightLevel", 60)}%", if (d.canLight) "" else none, onStep = { step ->
@@ -1677,6 +1700,7 @@ private fun aboutPage(app: AppState): MenuDef = MenuDef(settings("About Timeline
     Item("Source code", Links.SOURCE_SHORT, "Everything Timeline is made of, open to read, build and change. Press A to open it.",
         onA = { if (!Links.open(app.ctx, Links.SOURCE)) app.say("No browser to open it in.") }),
     Item("Space Grotesk", "SIL Open Font License", "The typeface, by Florian Karsten and the Space Grotesk Project Authors."),
+    Item("Pictures of the consoles", "Public domain", "Photographs by Evan Amos, cut out and recolored to match one another. The line drawings were made from them."),
     Item("CRT beam simulator", "MIT", "By Mark Rejhon of Blur Busters and Timothy Lottes. Dreamcast's steady version is adapted from it."),
     Item("GDV Mini Ultra", "GPL 2.0 or later", "By guest(r), with work by DariusG, from RetroArch's shader collection. Timeline's GLSL version is a modified port of it."),
     Item("SameBoy", "MIT", "The Game Boy Color's start-up palettes for Game Boy games, from SameBoy's boot ROM, by Lior Halphon. The Color's screen follows Pokefan531's model of its colors."),
@@ -2128,7 +2152,7 @@ private fun KeyGrid(pad: KeyPad, active: Boolean, onType: (KeyDef) -> Unit) {
 fun SearchScreen() {
     val app = LocalApp.current
     val all = remember(app.library) { app.all() }
-    val results = remember(app.query, all) { Search.find(app.query, all) }
+    val results = remember(app.query, all, Showcase.facts) { Everywhere.find(app, app.query, all, Showcase.facts) }
     var zone by remember { mutableIntStateOf(0) }       // 0 = keyboard, 1 = results
     val pad = remember { KeyPad() }
     val cursor = rememberCursor("search", results.size)
@@ -2141,7 +2165,7 @@ fun SearchScreen() {
         if (k.type == "\b") app.query = app.query.dropLast(1)
         else if (app.query.length < 40 && !(k.type == " " && app.query.isEmpty())) app.query += k.type
     }
-    fun details(g: Game) = app.page(g.key, results.map { it.key }, listOf("Timeline", "Search"))
+    fun details(g: Game) = app.page(g.key, results.mapNotNull { it.game?.key }, listOf("Timeline", "Search"))
     OnKey { k ->
         if (zone == 0) {
             when (k) {
@@ -2162,8 +2186,8 @@ fun SearchScreen() {
                 Key.L1 -> cursor.move(-9)
                 Key.R1 -> cursor.move(9)
                 Key.Left -> zone = 0
-                Key.A -> results.getOrNull(cursor.index)?.let { app.play(it) }
-                Key.X -> results.getOrNull(cursor.index)?.let { details(it) }
+                Key.A -> results.getOrNull(cursor.index)?.open?.invoke()
+                Key.X -> results.getOrNull(cursor.index)?.let { r -> r.game?.let(::details) ?: r.open() }
                 else -> return@OnKey false
             }
         }
@@ -2172,13 +2196,14 @@ fun SearchScreen() {
     Frame(
         header = { Crumbs("Timeline", "Search") },
         hints = if (zone == 0) listOf("A" to "Type", "X" to "Delete", "Y" to "Space", "L1" to "Clear", "▶" to "Results")
-        else listOf("A" to "Play", "X" to "Details", "◀" to "Keyboard"),
+        else if (results.getOrNull(cursor.index)?.game == null) listOf("A" to "Open", "◀" to "Keyboard")
+        else listOf("A" to "Play", "X" to if (Showcase.on(app)) "The box" else "Details", "◀" to "Keyboard"),
         footer = if (app.query.isBlank()) "" else "${results.size} found",
    ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(64.u())) {
             Column(Modifier.width(496.u()), verticalArrangement = Arrangement.spacedBy(28.u())) {
                 Row(verticalAlignment = Alignment.Bottom) {
-                    T(app.query.ifEmpty { "Type a title" }, 44, Modifier.weight(1f, fill = false),
+                    T(app.query.ifEmpty { "Type anything" }, 44, Modifier.weight(1f, fill = false),
                         color = if (app.query.isEmpty()) Ink.Muted else Ink.Cream, weight = FontWeight.Bold, tracking = -1.2f, maxLines = 1)
                     T("_", 44, color = Ink.Accent, weight = FontWeight.Bold)
                 }
@@ -2186,12 +2211,12 @@ fun SearchScreen() {
             }
             Box(Modifier.weight(1f)) {
                 if (results.isEmpty()) {
-                    Label(if (app.query.isBlank()) "Results appear as you type" else "No matches")
+                    Label(if (app.query.isBlank()) "A game, a system, a studio, a kind or a year" else "No matches")
                 } else FocusList(results.size, cursor, rowHeight = 64, rows = 9, anchor = 1f) { i, on ->
                     Column(Modifier.fillMaxSize().tap { zone = 1; cursor.set(i) }) {
                         Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.weight(1f).padding(end = 12.u())) { GlideText(results[i].title, on && zone == 1, size = 30, rest = 0.74f) }
-                            Label(Catalog.system(results[i].system)?.name ?: "", size = 11)
+                            Box(Modifier.weight(1f).padding(end = 12.u())) { GlideText(results[i].label, on && zone == 1, size = 30, rest = 0.74f) }
+                            Label(results[i].kind, size = 11)
                         }
                         Hairline()
                     }
