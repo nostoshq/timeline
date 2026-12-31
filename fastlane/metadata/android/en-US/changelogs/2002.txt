@@ -1,0 +1,1 @@
+Fixed: Timeline could come up with its whole picture washed gray after being opened with a button.

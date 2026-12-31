@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.2
+
+- **Black stays black.** Timeline could come up with its whole picture washed gray, when it was opened afresh and the last
+  thing pressed was a button. Android was drawing its own mark for the part of the screen in use over the entire page.
+
 ## 2.0.1
 
 - **Timeline notices when Android 13's Wi-Fi scan is stuck.** Android 13 has a fault in how it reads the networks around

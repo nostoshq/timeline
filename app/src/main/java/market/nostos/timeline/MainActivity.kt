@@ -408,7 +408,12 @@ class MainActivity : ComponentActivity() {
 
     private fun keepFocus() {
         findViewById<android.view.ViewGroup>(android.R.id.content)?.let { page ->
-            if (!page.hasFocus()) { page.isFocusable = true; page.isFocusableInTouchMode = true; page.requestFocus() }
+            if (!page.hasFocus()) {
+                // Without Android's own mark for "this has the focus": over the whole page it is a white veil, and black turns
+                // gray. It showed when the launcher started with a button as the last thing pressed.
+                page.defaultFocusHighlightEnabled = false
+                page.isFocusable = true; page.isFocusableInTouchMode = true; page.requestFocus()
+            }
         }
     }
 
