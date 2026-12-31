@@ -21,6 +21,13 @@ controls inside Dolphin.
 **PlayStation 2 games say there is no BIOS.** ARMSX2 needs to be pointed at `ROMs/bios/ps2` once, from its own
 setup. Setup's ARMSX2 step opens it.
 
+**Android or Google warns about Timeline when you install it.** That is expected for an app from outside the Play Store.
+[What each question means](setup.md#installing-timeline).
+
+**Check for updates can't reach GitHub.** Check the Wi-Fi first. GitHub also limits how often one network may ask in an
+hour, so on a shared network try again later, or get the update from
+[the releases page](https://github.com/nostoshq/timeline/releases/latest).
+
 **No cover art.** **Settings, Scraper, Scrape now.** Games named with the No-Intro and Redump naming conventions are
 found best. Until then a game has a plain box with its name on it.
 

@@ -1,0 +1,1 @@
+New: Settings, Check for updates. It asks GitHub for a newer Timeline when you press A, and installs it if you say so.

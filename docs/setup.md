@@ -7,6 +7,33 @@ leave at any point and come back.
 You'll need a handheld running Android 11 or newer with a 64-bit ARM processor, a Wi-Fi connection, your own games,
 and about fifteen minutes.
 
+## Installing Timeline
+
+Download `Timeline-<version>.apk` from [the latest release](https://github.com/nostoshq/timeline/releases/latest) on the
+handheld, or copy it there from a computer, and open it.
+
+**Android asks whether the app you opened it from may install apps.** Switch on **Allow from this source** and go back.
+You can switch it off again when you're done.
+
+**Google Play Protect may stop to ask.** It does that for apps it hasn't seen before, and Timeline isn't in the Play
+Store. The words depend on your version of Android. If it offers **Scan app**, choose that: Google checks the file, and
+the install carries on when it finds nothing wrong. If you want to check the file yourself, each release has a `.sha256`
+file with the download's checksum.
+
+## Updating Timeline
+
+An update installs over the version you have and keeps your settings. There are two ways to get one.
+
+- **From Timeline.** Press A on **Settings, Check for updates**. If there is a newer version, press A again. Timeline
+  downloads it from GitHub, checks that it is signed with the same key as the one you have, and Android asks before
+  installing it. The first time, Android also asks whether Timeline may install apps: switch on **Allow from this
+  source** and come back. Timeline closes when the update is done. If it isn't your home screen, open it again.
+- **With Obtainium.** [Obtainium](https://github.com/ImranR98/Obtainium) is a free app that checks GitHub by itself and
+  tells you when a new version is out. In Obtainium choose **Add App**, enter `https://github.com/nostoshq/timeline` and
+  press **Add**.
+
+Versions before 2.1.0 don't have the row in Settings. Install the newest one by hand once and it is there.
+
 ## First: files and the home screen
 
 **Access to your files.** Timeline asks once for access to all files, so it can read your games folder and keep

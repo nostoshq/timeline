@@ -11,6 +11,7 @@ It goes online only for these, each of which you start:
 | Setup fetches the shader collection | buildbot.libretro.com | an ordinary download request. Once you have fetched it, Timeline fetches it again by itself only if it goes missing, as when RetroArch is reinstalled |
 | You fetch cover art | thumbnails.libretro.com | each game's name, as the address of its picture |
 | You fetch cover art for arcade games | adb.arcadeitalia.net | each game's set name, such as `sf2` |
+| You press Check for updates | api.github.com, then github.com and GitHub's download servers if you choose to update | an ordinary download request. Timeline compares the versions on your device |
 | You open the store's site or the source code | nostos.market or github.com, in your browser | what any browser sends |
 
 Every request is made over HTTPS and names Timeline and its source code address, nothing more.

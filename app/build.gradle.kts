@@ -17,8 +17,8 @@ android {
         applicationId = "market.nostos.timeline"
         minSdk = 30
         targetSdk = 34
-        versionCode = 2002
-        versionName = "2.0.2"
+        versionCode = 2100
+        versionName = "2.1.0"
     }
     // Release builds are signed only when a keystore.properties file sits beside this project (it is never committed):
     //   storeFile=timeline-release.jks

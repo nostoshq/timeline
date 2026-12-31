@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0
+
+- **Check for updates.** A new row in Settings asks GitHub whether a newer Timeline is out, and installs it if you say
+  so. The download is checked against Timeline's own signing key first, and Android asks before installing. It looks only
+  when you press A.
+- **Clearer instructions for installing.** The guide now says what Android and Google Play Protect ask when you install
+  Timeline, and [how to get updates by themselves with Obtainium](docs/setup.md#updating-timeline).
+
 ## 2.0.2
 
 - **Black stays black.** Timeline could come up with its whole picture washed gray, when it was opened afresh and the last

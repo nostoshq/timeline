@@ -130,6 +130,8 @@ corrects the speakers, and on the firmware it was measured on, it offers a measu
 
 1. **Download** `Timeline-<version>.apk` from [the latest release](../../releases/latest) and open it on your handheld. Android
    asks whether your browser or file manager may install apps; allow it. You can switch that off again afterward.
+   Google Play Protect may also say it hasn't seen the app before, because Timeline isn't in the Play Store.
+   [What to choose](docs/setup.md#installing-timeline).
 2. **Open Timeline.** It asks for access to your files, so it can find your games, then offers to be your home
    screen. You can say no and open it like any other app.
 3. **Follow First-time setup.** It opens by itself and goes one step at a time:
@@ -150,6 +152,11 @@ corrects the speakers, and on the firmware it was measured on, it offers a measu
 
 About fifteen minutes, most of it downloading. [The full walkthrough](docs/setup.md). If something doesn't work,
 see [troubleshooting](docs/troubleshooting.md).
+
+**Updates.** **Settings, Check for updates** asks GitHub for a newer version when you press A, and installs it if there
+is one. If you'd rather be told by itself, [Obtainium](https://github.com/ImranR98/Obtainium) is a free app that watches
+GitHub for new versions: add `https://github.com/nostoshq/timeline` to it. [Both ways, step by
+step](docs/setup.md#updating-timeline).
 
 ## Your games, your files
 
@@ -229,8 +236,8 @@ each](docs/devices.md).
 ## Privacy
 
 Timeline has no account and collects nothing. It goes online only for what you start: an emulator from its
-developers, RetroArch's shader collection from libretro, or cover art from libretro's thumbnails and the Arcade
-Database. [The details](PRIVACY.md).
+developers, RetroArch's shader collection from libretro, cover art from libretro's thumbnails and the Arcade Database,
+or an update from GitHub. [The details](PRIVACY.md).
 
 ## Build it yourself
 

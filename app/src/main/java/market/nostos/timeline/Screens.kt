@@ -1668,6 +1668,13 @@ private fun menu(app: AppState, id: String): MenuDef = when {
         Item("Android settings", "", "Navigation and screen lock, then Wi-Fi, Bluetooth, controllers, storage.", onA = { app.push(Screen.Menu("android")) }),
         Item("Make this the home screen", if (Runner.isHome(app.ctx)) "Done" else "",
             "Choose this app as the home app and the device boots straight to it.", onA = { if (Runner.isHome(app.ctx)) Runner.openSettings(app.ctx, Settings.ACTION_HOME_SETTINGS) else app.requestHome() }),
+        app.updateFound.let { v ->
+            Item(if (v.isEmpty()) "Check for updates" else "Update to $v",
+                if (app.installing.endsWith("Timeline") || " Timeline  ·" in app.installing) app.installing else app.updateWord,
+                if (v.isEmpty()) "Asks GitHub whether a newer Timeline is out. Timeline only looks when you press A here."
+                else "Press A to download it from GitHub. Android asks before it installs. Your settings stay as they are. Timeline closes when it is done, so open it again if it isn't your home screen.",
+                onA = { app.updateTimeline() })
+        },
         Item("About Timeline", Runner.version(app.ctx), "The version, the source code, and the people whose work it is built on.", onA = { app.push(Screen.Menu("about")) }),
         Item("About NOSTOS", "", "The retro game store that made Timeline.", onA = { app.push(Screen.Nostos) }),
    ))
@@ -1715,7 +1722,7 @@ private fun aboutPage(app: AppState): MenuDef = MenuDef(settings("About Timeline
     Item("Cover art", "", "Pictures from the libretro-thumbnails collection. Scraping using Arcade Database by motoschifo, for arcade games."),
     Item("The emulators", "Their own licenses", "RetroArch, Dolphin, ARMSX2 and melonDS are fetched from their own projects and keep their own licenses. Timeline includes none of them."),
     Item("Full license texts", "", "Every license above, in full, travels inside the app, and in the source repository's LICENSE file and LICENSES folder."),
-    Item("Privacy", "Nothing collected", "No account, no analytics. Timeline goes online only for what you start: an emulator, the shader collection or cover art."),
+    Item("Privacy", "Nothing collected", "No account, no analytics. Timeline goes online only for what you start: an emulator, the shader collection, cover art or an update."),
     Item("Trademarks", "", "All names and trademarks belong to their owners and are used only to say which games run where. Timeline is not affiliated with or endorsed by any of them."),
 ))
 

@@ -2252,7 +2252,7 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
     /** Asks Android for the Home role. The screen that owns the window replaces this with the system's own dialog. */
     var requestHome: () -> Unit = { Runner.openSettings(ctx, Settings.ACTION_HOME_SETTINGS) }
 
-    /** The emulator being handed to Android right now, for the list to show. */
+    /** The emulator, or the newer Timeline, being handed to Android right now, for the lists to show. */
     var installing by mutableStateOf("")
     private val installQueue = ArrayDeque<Source>()
     private var setupReturn = false      // a step sent the player elsewhere: show the list again when they come back
@@ -2338,14 +2338,7 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
             "home" -> if (facts.home) say("Timeline is the home screen.") else { setupReturn = true; requestHome() }
             "games" -> makeGamesFolder()
             "install" -> when {
-                installing.isNotEmpty() -> if (SystemClock.uptimeMillis() - installSince > 20_000) {
-                    // Android's question was dismissed without an answer, so none will come: put the installer down and start over.
-                    Installs.abandon(ctx)
-                    installQueue.clear()
-                    installing = ""
-                    touchSettings()
-                    say("Stopped. Press A to start again.")
-                } else say("Still installing $installing.")
+                installing.isNotEmpty() -> stillInstalling()
                 !facts.canInstall && FirstRun.steps(facts).first { it.id == "install" }.done.not() -> {
                     if (Runner.openSettings(ctx, Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:" + ctx.packageName)) setupReturn = true
                     else say("Could not open Android's install setting.")
@@ -2709,6 +2702,57 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
         }
     }
 
+    /** A was pressed while an installer is on its way: say so, or put it down when Android will never answer about it. */
+    private fun stillInstalling() {
+        if (SystemClock.uptimeMillis() - installSince > 20_000) {
+            // Android's question was dismissed without an answer, so none will come: put the installer down and start over.
+            Installs.abandon(ctx)
+            installQueue.clear()
+            installing = ""
+            touchSettings()
+            say("Stopped. Press A to start again.")
+        } else say("$installing.")
+    }
+
+    // ---- Timeline's own updates: looked for only when the player asks, never by itself.
+
+    /** The newer version GitHub named when last asked; empty when there is none, or nobody has asked. */
+    var updateFound by mutableStateOf("")
+        private set
+    private var updateReturn = false     // sent to Android's install switch: carry on with the update when they come back
+    /** What the row says beside itself: looking, up to date, or nothing yet. */
+    var updateWord by mutableStateOf("")
+        private set
+
+    /** Settings, Check for updates: the first press asks GitHub, the next one fetches what it found. */
+    fun updateTimeline() {
+        when {
+            installing.isNotEmpty() -> stillInstalling()
+            updateFound.isNotEmpty() && !Runner.canInstall(ctx) ->
+                // Android's own switch comes first: asked for later, it drops the installer it was handed.
+                if (Runner.openSettings(ctx, Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:" + ctx.packageName)) updateReturn = true
+                else say("Could not open Android's install setting.")
+            updateFound.isNotEmpty() -> { installQueue.clear(); installQueue.add(Sources.timeline); installNext() }
+            updateWord == "Looking" -> {}
+            else -> {
+                updateWord = "Looking"
+                touchSettings()
+                scope.launch {
+                    val latest = withContext(Dispatchers.IO) { Sources.githubVersion(Downloads.text(Sources.githubLatest(Sources.TIMELINE_REPO))) }
+                    val mine = Runner.version(ctx)
+                    updateFound = if (Sources.newer(latest, mine)) latest.orEmpty() else ""
+                    updateWord = if (latest != null && updateFound.isEmpty()) "Up to date" else ""
+                    say(when {
+                        latest == null -> "Could not reach GitHub. Check the Wi-Fi and try again."
+                        updateFound.isNotEmpty() -> "Timeline $latest is out. Press A again to get it."
+                        else -> "You have the newest version, $mine."
+                    })
+                    touchSettings()
+                }
+            }
+        }
+    }
+
     /** Android's answer for the installer handed over last. */
     private fun installAnswered(ok: Boolean, message: String, name: String? = null) {
         val label = name ?: installing.substringAfter(' ')
@@ -2721,7 +2765,8 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
         } else {
             installQueue.clear()
             installing = ""
-            if (label.isNotEmpty()) say(if (message.isEmpty()) "$label was not installed. Press A to carry on." else "$label was not installed: $message")
+            val what = if (label == Sources.timeline.label) "The update" else label
+            if (what.isNotEmpty()) say(if (message.isEmpty()) "$what was not installed. Press A to carry on." else "$what was not installed: $message")
         }
         touchSettings()
     }
@@ -4122,6 +4167,10 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
                 val gone = withContext(Dispatchers.IO) { if (!Bridge.present) emptyList() else keys.filter { Proc.gone(ctx, it) || Proc.leftover(ctx, it) } }
                 if (gone.isNotEmpty()) setHeld(heldOpen - gone.toSet())
             }
+        }
+        if (updateReturn) {
+            updateReturn = false
+            if (Runner.canInstall(ctx)) updateTimeline()
         }
         if (setupReturn) {
             setupReturn = false

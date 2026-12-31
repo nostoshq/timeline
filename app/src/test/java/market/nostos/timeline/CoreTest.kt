@@ -985,6 +985,28 @@ class ExtrasTest {
         assertEquals("https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk", Sources.retroArchApk("1.22.2"))
     }
 
+    @Test fun aNewerTimelineIsToldFromAnOlderOne() {
+        assertEquals("2.1.0", Sources.githubVersion("""{"tag_name":"v2.1.0","name":"Timeline 2.1.0","assets":[]}"""))
+        assertNull(Sources.githubVersion("""{"message":"API rate limit exceeded"}"""))
+        assertNull(Sources.githubVersion("""{"tag_name":"nightly"}"""))
+        assertNull(Sources.githubVersion("not json"))
+        assertNull(Sources.githubVersion(null))
+        assertTrue(Sources.newer("2.1.0", "2.0.2"))
+        assertTrue(Sources.newer("2.0.10", "2.0.9"))
+        assertTrue(Sources.newer("10.0.0", "9.9.9"))
+        assertFalse(Sources.newer("2.0.2", "2.0.2"))
+        assertFalse(Sources.newer("2.0.2", "2.1.0"))
+        assertFalse(Sources.newer(null, "2.0.2"))
+        assertFalse(Sources.newer("2.1.0", ""))
+        // Its own installer and nothing else on the release page, and never offered as an emulator.
+        val json = """{"assets":[{"name":"Timeline-2.1.0.apk.sha256","browser_download_url":"https://x/a"},
+            {"name":"Timeline-2.1.0.apk","browser_download_url":"https://github.com/nostoshq/timeline/releases/download/v2.1.0/Timeline-2.1.0.apk"}]}"""
+        assertEquals("https://github.com/nostoshq/timeline/releases/download/v2.1.0/Timeline-2.1.0.apk",
+            Sources.githubAsset(json, Regex("""^Timeline-[\d.]+\.apk$""")))
+        assertNull(Sources.of("timeline"))
+        assertTrue(Sources.timeline.certs.all { Regex("[0-9a-f]{64}").matches(it) })
+    }
+
     @Test fun theRightArmsx2BuildIsPickedForTheDevice() {
         assertEquals("a15-armv8.2-sdk35", Sources.armsx2Flavor(35))
         assertEquals("a13-armv8.2-sdk33", Sources.armsx2Flavor(34))

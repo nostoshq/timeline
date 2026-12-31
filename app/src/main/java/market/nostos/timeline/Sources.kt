@@ -44,6 +44,11 @@ object Sources {
     val melonds = Source("melonds", "melonDS", "me.magnum.melonds", "https://github.com/rafaelvcaetano/melonDS-android/releases",
         setOf("0493bb8749289f0304cc868489dd68b930c19ccc4dce2da876bfe6b9bdbabebc"), 21, "GPL-3.0")
 
+    /** Timeline itself, for Settings, Check for updates. Not an emulator, so not in the list below. */
+    val timeline = Source("timeline", "Timeline", "market.nostos.timeline", Links.SOURCE + "/releases/latest",
+        setOf("518f2d94beee82c4b20b94f5e00f4228d2c641a0488f322fc53a109e8c58fa99"), 9, "GPL-3.0-or-later")
+    const val TIMELINE_REPO = "nostoshq/timeline"
+
     private val byId = listOf(retroarch, dolphin, armsx2, melonds).associateBy { it.id }
 
     /** The official source for an emulator id as the catalog names it ("dolphin", or any "ra:" core for RetroArch). */
@@ -90,6 +95,22 @@ object Sources {
             .firstOrNull { name.containsMatchIn(it.getString("name")) && it.getString("name").endsWith(".apk") }
             ?.getString("browser_download_url")
     }.getOrNull()
+
+    private val release = Regex("""v?(\d+)\.(\d+)\.(\d+)""")
+    private fun parts(version: String): List<Int>? = release.matchEntire(version.trim())?.groupValues?.drop(1)?.map { it.toIntOrNull() ?: return null }
+
+    /** The version a GitHub "latest release" answer names ("v2.1.0" is 2.1.0); null when the answer isn't one. */
+    fun githubVersion(json: String?): String? = runCatching {
+        parts(org.json.JSONObject(json ?: return null).getString("tag_name"))?.joinToString(".")
+    }.getOrNull()
+
+    /** Whether [latest] is a later version than [mine]. False when either can't be read, so nothing is offered on a guess. */
+    fun newer(latest: String?, mine: String): Boolean {
+        val a = parts(latest ?: return false) ?: return false
+        val b = parts(mine) ?: return false
+        for (i in a.indices) if (a[i] != b[i]) return a[i] > b[i]
+        return false
+    }
 
     fun hex(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it) }
     fun sha256(bytes: ByteArray): String = hex(MessageDigest.getInstance("SHA-256").digest(bytes))
@@ -202,6 +223,7 @@ object Downloads {
         "retroarch" -> Sources.retroArchApk(Sources.newestRetroArch(text(Sources.RETROARCH_LISTING)))
         "dolphin" -> Sources.DOLPHIN_APK
         "armsx2" -> Sources.githubAsset(text(Sources.githubLatest(Sources.ARMSX2_REPO)), Regex(Regex.escape(Sources.armsx2Flavor(Build.VERSION.SDK_INT))))
+        "timeline" -> Sources.githubAsset(text(Sources.githubLatest(Sources.TIMELINE_REPO)), Regex("""^Timeline-[\d.]+\.apk$"""))
         "melonds" -> Sources.githubAsset(text(Sources.githubLatest(Sources.MELONDS_REPO)), Regex("""\.apk$"""))
         else -> null
     }
