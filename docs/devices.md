@@ -42,6 +42,7 @@ with it. They were not measured on those chips.
 | Fan and power by console, heat guard (switch on) | | yes | yes |
 | Stick lights, battery held at 80% on the charger (switch on) | | yes | yes |
 | Sleep when untouched, power off after a long sleep, clock kept after a flat battery (switch on) | | yes | yes |
+| Notice when Android 13's Wi-Fi scan is stuck | | yes | yes |
 | Buttons by system | yes | yes | yes |
 | Controllers taught their buttons once | | yes | yes |
 | Measured color calibration (offered on the firmware it was measured on) | | | yes |

@@ -360,6 +360,7 @@ fun Frame(
             if (headerRight != null) headerRight() else Row(
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.u()),
            ) {
+                if (app.wifiStuck) T("Wi-Fi scan stuck", 13, color = Ink.Gold, weight = FontWeight.Medium, tracking = 2)
                 if (app.powerSave) T("Battery saver on", 13, color = Ink.Gold, weight = FontWeight.Medium, tracking = 2)
                 T(clockText(app.clock24), 13, color = Ink.Muted, weight = FontWeight.Medium, tracking = 2)
                 val level = app.batteryLevel.takeIf { it >= 0 } ?: remember { Runner.battery(app.ctx) }

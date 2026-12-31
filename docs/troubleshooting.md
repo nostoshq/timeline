@@ -43,7 +43,8 @@ yourself from the developers' site; setup moves on once it is installed.
 reason: Android's battery saver holds the processor back. Switch it off in Android's quick settings. Otherwise, close
 other apps in the background: **Settings, Close everything in the background**. A game whose last sitting had more
 than 5% of its pictures late says so on its Details page, in the game's options (Retroid devices), and X there runs it
-lighter. For every 3D game at once, step down in **Settings, Picture, 3D consoles: how much detail**.
+lighter. For every 3D game at once, step down in **Settings, Picture, 3D consoles: how much detail**. If the top of the
+screen says **Wi-Fi scan stuck**, see [the last section](#wi-fi-scan-stuck).
 
 **A PlayStation, Saturn, Sega CD or TurboGrafx-CD game opens the Console files page instead of starting.** That
 console can't start without a file from the console itself, and Timeline didn't find one. The page says which file
@@ -58,6 +59,35 @@ RetroArch's `saves` folder, sorted by core. Move older saves there, into the fol
 **The battery stops charging at 80%.** That is Retroid's own charge limit, which **Settings, Battery, Smart
 charging** can switch on. Switch it off, or choose **Charge to 100% this time** for a single full charge. If Timeline
 has been uninstalled, switch the limit off in Retroid's own battery settings.
+
+## Wi-Fi scan stuck
+
+This is a fault in Android 13, not in Timeline or in a game. Android reads a list of details from every network in range,
+whichever one you use. Android 13 doesn't check for a detail with a length of zero, which some Wi-Fi 7 routers lead it to,
+and then it reads the same spot forever. Android 14 fixed it.
+
+**What you notice.** One processor core runs at full speed until the device restarts. On a Retroid Pocket Nova, a thread
+that never rests is given the fastest core, the one the hardest games need. Games can stutter, the device is warm while
+it does nothing, and the battery runs down sooner. Android's list of Wi-Fi networks often stays empty as well.
+
+**What to do.** Restart the device. Switching Wi-Fi off and on doesn't clear it. To keep it from coming back, leave Wi-Fi
+off while you play, and check that **Wi-Fi scanning** is off in Android's Location settings, since that lets Android scan
+with Wi-Fi off. If the router is yours, switching off its multi-link setting (MLO) also helps.
+
+**What Timeline does.** On Android 13 handhelds with Retroid's service, it looks at how hard the scan has been working
+when you come back to Timeline, at most once every ten minutes. If the scan is stuck, the top of the screen says so and
+**Settings, Device** offers a restart. It doesn't change Android's own files. Without Retroid's service Android doesn't let
+an app see this, so check from a computer:
+
+```
+adb shell 'top -H -b -n 1 -m 5 -p $(pidof system_server)'
+```
+
+`WifiScanningSer` near 100% means the scan is stuck.
+
+**Which devices.** It was traced on an AYN Thor by [MrWarzo](https://github.com/MrWarzo/ayn-thor-wifi7-scan-fix), whose
+page has the full explanation and a fix for that device's firmware only. The same code is in the Retroid Pocket Nova's
+firmware 1.0.0.436. Timeline hasn't met a stuck scan on a real device: its check was tried with a stand-in.
 
 Timeline is offered as is, and this repository isn't watched for questions. Everything it does is in these pages and
 in the source, which you are free to read, change and build.

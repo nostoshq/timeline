@@ -1422,7 +1422,11 @@ private fun menu(app: AppState, id: String): MenuDef = when {
     id == "device" -> {
         val d = app.device
         val none = "Not offered by this device."
-        MenuDef(settings("Device"), listOf(
+        MenuDef(settings("Device"), (if (app.wifiStuck) listOf(
+            Item("Restart to free the processor", "",
+                "Android's Wi-Fi scan is stuck, which Android 13 can do near a Wi-Fi 7 router. It holds one of the fastest cores until the " +
+                    "device restarts, so games can stutter and the battery runs down sooner. A restarts it now. Leave Wi-Fi off while you play, and it won't come back.",
+                onA = { app.restartDevice() })) else emptyList()) + listOf(
             Item("This device", d.model.ifEmpty { "Unknown" },
                 if (d.bridge) "The maker's settings service was found, so the controls below work. Each is off until you switch it on, and each was measured on a Retroid Pocket Nova."
                 else "The maker's settings service was not found here, so lights, fan and power stay with Android."),

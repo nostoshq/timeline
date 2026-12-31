@@ -3108,4 +3108,20 @@ class ButtonsTest {
         val plain = DolphinPack.forPorts(Look(), listOf(listOf("Android/1/Retroid Pocket Controller"))).first { it.path == "Config/Profiles/GCPad/Timeline.ini" }.text!!
         assertTrue(plain, plain.contains("Buttons/A = `Button A`"))
     }
+
+    /** Android 13's stuck Wi-Fi scan: told from the thread's own count of processor time, and never from a healthy one. */
+    @Test fun aStuckWifiScanIsSeen() {
+        // As a Retroid Pocket Nova prints it, with the thread at rest: 0.03 seconds used in four and a half hours.
+        fun line(up: String, user: Long, system: Long, tid: Int = 2395) =
+            "$up $tid (WifiScanningSer) S 1129 1129 0 0 -1 1077936192 14 854 0 3 $user $system 0 3 20 0 181 0 606 21458268160 127216 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 -1 6 0 0 0 0 0 0 0 0 0 0 0 0 0\n"
+        val well = WifiScan.parse(line("16238.07", 2, 1))!!
+        assertEquals(3L, well.used); assertEquals("2395", well.thread); assertTrue(well.used < WifiScan.LITTLE)
+        val a = WifiScan.parse(line("17000.00", 20119, 0)); val b = WifiScan.parse(line("17003.05", 20420, 1)); val rest = WifiScan.parse(line("17003.05", 20125, 1))
+        assertEquals(true, WifiScan.busy(a, b))
+        assertEquals(false, WifiScan.busy(a, rest))
+        assertEquals(null, WifiScan.busy(a, a))                                       // no time between them
+        assertEquals(null, WifiScan.busy(a, WifiScan.parse(line("17003.05", 20420, 1, tid = 9))))
+        for (bad in listOf(null, "", "none", "none\n", "17003.05 ", "17003.05 12 (sh) R 1 1", "x 2395 (WifiScanningSer) S 1")) assertEquals(null, WifiScan.parse(bad))
+        assertTrue(WifiScan.script.startsWith("p=\$(pidof system_server)") && WifiScan.script.endsWith("echo none\n"))
+    }
 }

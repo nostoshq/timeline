@@ -4518,6 +4518,60 @@ object FastCore {
 }
 
 /**
+ * Android 13's Wi-Fi scan can get stuck. Its reader of Wi-Fi 7 multi-link entries steps forward by the length each entry
+ * gives, with no check for a length of zero (InformationElementUtil.MultiLink.parseLinkInfoField), so one router nearby
+ * can leave the scanning thread going round for good: one processor core at full speed until the device restarts,
+ * whether Wi-Fi is then switched off or not, and no more networks in Android's list. Android 14 added the check. First
+ * traced on an AYN Thor (github.com/MrWarzo/ayn-thor-wifi7-scan-fix), and the same code is in a Retroid Pocket Nova's
+ * firmware of July 2026, where a thread that never rests is given the prime core, the one the hardest games are put on.
+ *
+ * Nothing here changes Android. The thread's own count of processor time is read, once in a while and only with the
+ * launcher in front, and a restart is offered if it is stuck.
+ */
+object WifiScan {
+    /** The one Android version with the fault: 12 had no such reader, 14 checks the length. */
+    const val SDK = 33
+    const val EVERY = 10 * 60_000L
+    /** Less than this in all since the device started (in hundredths of a second), and the thread is well: no second look. */
+    const val LITTLE = 500L
+    const val BETWEEN = 3_000L
+    const val BUSY = 0.8
+
+    /** Prints the device's uptime and the scanning thread's stat line, or "none". The kernel keeps 15 letters of a thread's name. */
+    val script = """
+        p=${'$'}(pidof system_server) || { echo none; exit 0; }
+        for t in /proc/${'$'}p/task/*; do
+          read -r n 2>/dev/null < ${'$'}t/comm || continue
+          [ "${'$'}n" = WifiScanningSer ] || continue
+          read -r u x < /proc/uptime
+          read -r s < ${'$'}t/stat || continue
+          echo "${'$'}u ${'$'}s"
+          exit 0
+        done
+        echo none
+    """.trimIndent() + "\n"
+
+    /** [up] in seconds, [used] in hundredths of a second. */
+    data class Reading(val thread: String, val up: Double, val used: Long)
+
+    fun parse(out: String?): Reading? {
+        val line = out?.trim()?.lines()?.lastOrNull()?.trim() ?: return null
+        val up = line.substringBefore(' ').toDoubleOrNull() ?: return null
+        val stat = line.substringAfter(' ')
+        if (!stat.contains("(WifiScanningSer)")) return null
+        return Reading(stat.substringBefore(' '), up, FastCore.used(stat) ?: return null)
+    }
+
+    /** Whether the thread was at work nearly all the time between two readings. Null when they cannot be compared. */
+    fun busy(a: Reading?, b: Reading?): Boolean? {
+        if (a == null || b == null || a.thread != b.thread) return null
+        val passed = (b.up - a.up) * 100
+        if (passed < 100) return null
+        return (b.used - a.used) >= passed * BUSY
+    }
+}
+
+/**
  * Where the rest screen's clock stands, minute by minute, as care for the panel: the Nova's panel is AMOLED, and the
  * rest screen stays lit all night on the charger. It used to step through 12 places within
  * about 110 by 80 pixels, a cycle of 12 minutes, and its bold digits are some 30 pixels wide, so the same pixels were lit

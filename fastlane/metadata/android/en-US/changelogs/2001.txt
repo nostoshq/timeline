@@ -1,0 +1,2 @@
+Notices when Android 13's Wi-Fi scan is stuck. A Wi-Fi 7 router nearby can cause it, and it holds a processor core until the device restarts.
+On handhelds with Retroid's service, Timeline says so and offers the restart in Settings, Device.

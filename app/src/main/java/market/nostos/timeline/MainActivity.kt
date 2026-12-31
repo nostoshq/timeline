@@ -184,6 +184,7 @@ class MainActivity : ComponentActivity() {
         panelHz()?.let { app.refreshRate = it }
         app.returned()
         app.rescan()
+        app.checkWifiScan()
     }
 
     /** A card going in or coming out: read the library again. */

@@ -220,6 +220,9 @@ each](docs/devices.md).
   which ones to pick.
 - Timeline gives RetroArch a settings file of its own, with saves in RetroArch's `saves` folder sorted by core. Saves
   you made in RetroArch before, kept somewhere else, aren't seen by games started from Timeline until you move them.
+- Android 13 has a fault that can leave its Wi-Fi scan stuck near a Wi-Fi 7 router, which holds a processor core until the
+  device restarts. Timeline tells you when it can see it, but can't fix Android.
+  [What to do](docs/troubleshooting.md#wi-fi-scan-stuck).
 - Without Retroid's service, PlayStation 2 games go without the 480-line look, and ARMSX2's autosave is switched on
   by hand; [setup explains how](docs/setup.md#playstation-2).
 

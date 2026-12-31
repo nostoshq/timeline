@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.1
+
+- **Timeline notices when Android 13's Wi-Fi scan is stuck.** Android 13 has a fault in how it reads the networks around
+  it: a Wi-Fi 7 router nearby can leave the scan going round forever. One processor core then runs at full speed until the
+  device restarts, even with Wi-Fi switched off again, so games can stutter, the device warms up and the battery runs down
+  sooner. On handhelds with Retroid's service, Timeline now looks for this when you come back to it, says so at the top of
+  the screen, and offers a restart in Settings, Device. It doesn't change Android, so the way to keep it from happening is
+  to leave Wi-Fi off while you play. [What it is, and how to check any device](docs/troubleshooting.md#wi-fi-scan-stuck).
+
 ## 2.0.0
 
 - **Game Boy Advance saves are protected.** Anyone playing Game Boy Advance games from Timeline should update. Lag

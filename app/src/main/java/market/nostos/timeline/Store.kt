@@ -2854,6 +2854,39 @@ class AppState(val ctx: Context, private val scope: CoroutineScope) {
         }
     }
 
+    /** Android's Wi-Fi scan is stuck and holds a processor core ([WifiScan]). It stays so until the device restarts. */
+    var wifiStuck by mutableStateOf(false)
+        private set
+    private var wifiLookedAt = 0L
+
+    /** Looks at the scanning thread: one short read as a rule, two more only when it has worked a good deal since the start. */
+    fun checkWifiScan(now: Boolean = false) {
+        if (Build.VERSION.SDK_INT != WifiScan.SDK || wifiStuck) return
+        val t = SystemClock.elapsedRealtime()
+        if (!now && wifiLookedAt != 0L && t - wifiLookedAt < WifiScan.EVERY) return
+        wifiLookedAt = t
+        scope.launch {
+            delay(4_000)                                             // the page is drawn first
+            if (!inFront) { wifiLookedAt = 0L; return@launch }
+            val stuck = withContext(Dispatchers.IO) {
+                if (!Bridge.present) return@withContext false
+                val file = File(ctx.filesDir, "wifiscan.sh")
+                if (!Scripts.write(file, WifiScan.script)) return@withContext false
+                fun read() = WifiScan.parse(Bridge.read("timeout 5 sh ${file.absolutePath}"))
+                var last = read() ?: return@withContext false
+                if (last.used < WifiScan.LITTLE) return@withContext false
+                repeat(2) {                                          // busy both times, or it is only a long scan
+                    delay(WifiScan.BETWEEN)
+                    val next = read()
+                    if (WifiScan.busy(last, next) != true) return@withContext false
+                    last = next!!
+                }
+                true
+            }
+            if (stuck) { wifiStuck = true; touchSettings(); say("Android's Wi-Fi scan is stuck and can slow games. Settings, Device has the fix.") }
+        }
+    }
+
     private var restartAskedAt = 0L
 
     /** Restarts the device, after a second press if a game is still open in an emulator or saves are being copied. */
